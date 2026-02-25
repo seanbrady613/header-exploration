@@ -12,9 +12,9 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: var(--font-family-sans);
-      background: var(--color-gray-100);
-      color: var(--color-gray-900);
+      font-family: 'Inter', var(--font-family-sans); /* Figma uses Inter */
+      background: #F9F9FA; /* Figma: --background/secondary */
+      color: #17191E;      /* Figma: text primary */
       padding: var(--spacing-2xl) var(--spacing-xl);
     }
 
@@ -112,27 +112,27 @@
     ───────────────────────────────────────── */
     .header-frame {
       background: var(--color-white);
-      border: 1px solid var(--border-color);
-      border-radius: var(--border-radius-lg);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--border-radius-md);
       overflow: hidden;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
 
     /* Left accent — private = amber, public = green */
     .view-private {
-      border-left: var(--border-width-thick) solid var(--color-warning);
+      border-left: 3px solid var(--color-warning);
     }
     .view-public {
-      border-left: var(--border-width-thick) solid var(--color-success);
+      border-left: 3px solid var(--color-success);
     }
 
     /* ─────────────────────────────────────────
        ZONE BASE
     ───────────────────────────────────────── */
     .zone {
-      padding: var(--spacing-lg) var(--spacing-xl);
+      padding: var(--spacing-md) var(--spacing-xl);
       position: relative;
-      border-top: 1px solid var(--color-gray-200);
+      border-top: 1px solid rgba(0,0,0,0.08);
     }
     .zone:first-child { border-top: none; }
 
@@ -161,18 +161,18 @@
 
     /* Avatar — fixed square with rounded corners */
     .avatar {
-      width: 56px;             /* MISSING TOKEN: --size-avatar-md */
-      height: 56px;            /* MISSING TOKEN: --size-avatar-md */
+      width: 48px;             /* Figma: 48px avatar */
+      height: 48px;
       border-radius: var(--border-radius-md);
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: var(--font-weight-bold);
-      font-size: var(--font-size-lg);
+      font-size: var(--font-size-md);
       color: var(--color-white);
     }
-    .avatar-dark { background: var(--color-gray-800); }
+    .avatar-dark { background: #3D3F8F; } /* Figma: purple-navy for DHI */
     .avatar-mid  { background: var(--color-gray-600); }
 
     .z1-content { flex: 1; min-width: 0; }
@@ -187,29 +187,29 @@
 
     /* Largest type on page */
     .repo-name {
-      font-size: var(--font-size-xl);  /* 24px — closest to target 22px */
+      font-size: 21px;         /* Figma: var(--font-size/product-1, 21px) */
       font-weight: var(--font-weight-bold);
-      color: var(--color-gray-900);
-      letter-spacing: -0.025em;
-      line-height: 1;
+      color: #17191E;          /* Figma: text primary */
+      letter-spacing: -0.01em;
+      line-height: 1.33;
     }
 
     .z1-namespace {
       font-family: var(--font-family-mono);
       font-size: var(--font-size-xs);
-      color: var(--color-gray-400);
+      color: #505968;          /* Figma: --grey/600 */
       margin-bottom: var(--spacing-xs);
     }
 
     /* Single-line description, truncated */
     .z1-desc {
       font-size: var(--font-size-sm);
-      color: var(--color-gray-600);
+      color: #505968;          /* Figma: --grey/600 */
       line-height: var(--line-height-normal);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 560px;
+      max-width: 600px;
     }
 
     /* Z1 outer row — identity left, chips right */
@@ -266,18 +266,19 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      height: 22px;             /* MISSING TOKEN: --chip-height */
-      padding: 0 var(--spacing-sm);
+      height: 24px;            /* Figma: max-h-24px */
+      padding: 3px 8px;        /* Figma: py-[3px] px-[4px] — bumped px slightly */
       background: var(--color-white);
-      border: 1px solid var(--color-gray-300);
-      border-radius: var(--border-radius-full); /* pill shape */
-      font-size: var(--font-size-xs);
+      border: 1px solid rgba(0,0,0,0.28); /* Figma: rgba(0,0,0,0.56) — halved for wireframe */
+      border-radius: 100px;    /* Figma: rounded-[100px] */
+      font-size: 11px;         /* Figma: small label text */
       font-weight: var(--font-weight-semibold);
-      color: var(--color-gray-700);
+      color: #17191E;
       white-space: nowrap;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
     }
-    .ag-chip svg { flex-shrink: 0; color: var(--color-gray-400); width: 12px; height: 12px; }
+    .ag-chip svg { flex-shrink: 0; color: #677285; width: 12px; height: 12px; }
 
     /* Chip semantic variants */
     .ag-chip-ok {
@@ -310,15 +311,15 @@
     .zone-3-4 {
       display: grid;
       grid-template-columns: 1fr 224px;
-      border-top: 1px solid var(--color-gray-200);
+      border-top: 1px solid rgba(0,0,0,0.08);
     }
 
     /* ─────────────────────────────────────────
        ZONE 3 — ADAPTIVE METADATA
     ───────────────────────────────────────── */
     .zone-3 {
-      padding: var(--spacing-lg) var(--spacing-xl);
-      border-right: 1px solid var(--color-gray-200);
+      padding: var(--spacing-md) var(--spacing-xl);
+      border-right: 1px solid rgba(0,0,0,0.08);
       position: relative;
     }
 
@@ -335,22 +336,22 @@
       padding: 7px 0;
     }
     .field-row + .field-row {
-      border-top: 1px solid var(--color-gray-100);
+      border-top: 1px solid rgba(0,0,0,0.05);
     }
 
     .field-label {
-      font-size: var(--font-size-xs);
-      font-weight: var(--font-weight-semibold);
+      font-size: 11px;
+      font-weight: var(--font-weight-medium);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--color-gray-400);
+      letter-spacing: 0.08em;
+      color: #677285;          /* Figma: var(--grey/500, #677285) */
       padding-top: 2px;
       white-space: nowrap;
     }
 
     .field-value {
       font-size: var(--font-size-sm);
-      color: var(--color-gray-700);
+      color: #17191E;          /* Figma: text primary */
       line-height: var(--line-height-normal);
     }
     .field-value a {
@@ -483,7 +484,7 @@
        ZONE 4 — ACTIONS
     ───────────────────────────────────────── */
     .zone-4 {
-      padding: var(--spacing-lg) var(--spacing-xl);
+      padding: var(--spacing-md) var(--spacing-xl);
       position: relative;
       display: flex;
       flex-direction: column;
@@ -493,48 +494,52 @@
     .btn-primary {
       width: 100%;
       height: 36px;
-      padding: 0 var(--spacing-md);
-      background: var(--color-primary);
+      padding: 6px var(--spacing-md);  /* Figma: py-6 px-16 */
+      background: #2560FF;             /* Figma: var(--primary/main, #2560ff) */
       color: var(--color-white);
       border: none;
-      border-radius: var(--border-radius-sm);
-      font-family: var(--font-family-sans);
-      font-size: var(--font-size-sm);
-      font-weight: var(--font-weight-semibold);
+      border-radius: var(--border-radius-sm); /* Figma: var(--borderradius, 4px) */
+      font-family: 'Inter', var(--font-family-sans);
+      font-size: var(--font-size-sm);  /* Figma: 14px body-1 */
+      font-weight: var(--font-weight-medium); /* Figma: 500 */
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: var(--spacing-xs);
       white-space: nowrap;
-      transition: background var(--transition-fast);
-      letter-spacing: -0.01em;
+      letter-spacing: 0.4px;           /* Figma: tracking-[0.4px] */
+      box-shadow: 0 1px 5px rgba(0,0,0,0.12), 0 2px 2px rgba(0,0,0,0.14), 0 3px 1px -2px rgba(0,0,0,0.2); /* Figma shadow */
+      transition: background var(--transition-fast), box-shadow var(--transition-fast);
     }
-    .btn-primary:hover { background: var(--color-primary-dark); }
+    .btn-primary:hover {
+      background: #1A4FE0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18), 0 3px 4px rgba(0,0,0,0.14);
+    }
 
     .btn-ghost {
       width: 100%;
       height: 36px;
-      padding: 0 var(--spacing-md);
+      padding: 6px var(--spacing-md);
       background: var(--color-white);
-      color: var(--color-gray-700);
-      border: 1px solid var(--color-gray-300);
+      color: #17191E;
+      border: 1px solid rgba(0,0,0,0.28);
       border-radius: var(--border-radius-sm);
-      font-family: var(--font-family-sans);
+      font-family: 'Inter', var(--font-family-sans);
       font-size: var(--font-size-sm);
-      font-weight: var(--font-weight-semibold);
+      font-weight: var(--font-weight-medium);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: var(--spacing-xs);
       white-space: nowrap;
+      letter-spacing: 0.4px;
       transition: background var(--transition-fast), border-color var(--transition-fast);
-      letter-spacing: -0.01em;
     }
     .btn-ghost:hover {
-      background: var(--color-gray-100);
-      border-color: var(--color-gray-400);
+      background: #F9F9FA;
+      border-color: rgba(0,0,0,0.45);
     }
 
     /* Overflow row */
@@ -578,14 +583,14 @@
     .tab-bar {
       display: flex;
       align-items: flex-end;
-      border-top: 1px solid var(--color-gray-200);
+      border-top: 1px solid rgba(0,0,0,0.08);
       padding: 0 var(--spacing-xl);
     }
     .tab {
-      padding: var(--spacing-sm) var(--spacing-md);
+      padding: 10px var(--spacing-md);
       font-size: var(--font-size-sm);
       font-weight: var(--font-weight-medium);
-      color: var(--color-gray-500);
+      color: #677285;          /* Figma: --grey/500 */
       border-bottom: 2px solid transparent;
       margin-bottom: -1px;
       cursor: pointer;
@@ -593,12 +598,13 @@
       text-decoration: none;
       display: inline-block;
       transition: color var(--transition-fast);
+      letter-spacing: 0.01em;
     }
-    .tab:hover { color: var(--color-gray-800); }
+    .tab:hover { color: #17191E; }
     .tab.active {
-      color: var(--color-gray-900);
+      color: #17191E;
       font-weight: var(--font-weight-semibold);
-      border-bottom-color: var(--color-primary);
+      border-bottom-color: #2560FF; /* Figma: primary blue */
     }
 
     /* ─────────────────────────────────────────
