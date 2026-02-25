@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCS Exploration — Docker Hub</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', var(--font-family-sans);
+      background: #F9F9FA;
+      color: #17191E;
+      padding-bottom: var(--spacing-3xl);
+    }
+
+    /* ─────────────────────────────────────────
+       SHARED NAV
+    ───────────────────────────────────────── */
+    .site-nav {
+      background: var(--color-white);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 0 var(--spacing-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      font-size: 13px;
+      font-weight: var(--font-weight-semibold);
+      color: #17191E;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+    .nav-brand-dot { color: rgba(0,0,0,0.24); margin: 0 2px; }
+    .nav-brand-sub { font-weight: var(--font-weight-normal); color: #677285; }
+    .nav-tabs { display: flex; height: 52px; }
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      height: 52px;
+      padding: 0 var(--spacing-md);
+      font-size: 13px;
+      font-weight: var(--font-weight-medium);
+      color: #677285;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .nav-tab:hover { color: #17191E; }
+    .nav-tab.active { color: #17191E; border-bottom-color: #2560FF; }
+
+    /* ─────────────────────────────────────────
+       PAGE WRAP
+    ───────────────────────────────────────── */
+    .page-wrap {
+      padding: var(--spacing-2xl) var(--spacing-xl);
+      max-width: 960px;
+    }
+
+    /* ─────────────────────────────────────────
+       HERO
+    ───────────────────────────────────────── */
+    .hero {
+      padding: var(--spacing-3xl) 0 var(--spacing-2xl);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      margin-bottom: var(--spacing-3xl);
+    }
+    .hero-eyebrow {
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #2560FF;
+      margin-bottom: var(--spacing-md);
+    }
+    .hero h1 {
+      font-size: 36px;
+      font-weight: var(--font-weight-bold);
+      color: #17191E;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: var(--spacing-lg);
+      max-width: 640px;
+    }
+    .hero-lead {
+      font-size: var(--font-size-md);
+      color: #505968;
+      line-height: var(--line-height-relaxed);
+      max-width: 580px;
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION LABEL
+    ───────────────────────────────────────── */
+    .section-label {
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gray-400);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    /* ─────────────────────────────────────────
+       SURFACE CARDS (Cards + Headers links)
+    ───────────────────────────────────────── */
+    .surfaces {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-3xl);
+    }
+    .surface-card {
+      background: var(--color-white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--border-radius-lg);
+      padding: var(--spacing-xl);
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+      transition: box-shadow var(--transition-fast), border-color var(--transition-fast);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .surface-card:hover {
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      border-color: rgba(37,96,255,0.2);
+    }
+    .surface-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .surface-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--border-radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .surface-icon-cards  { background: #EEF9EE; }
+    .surface-icon-headers { background: #EEF3FF; }
+    .surface-arrow {
+      color: var(--color-gray-400);
+      font-size: 18px;
+      transition: transform var(--transition-fast), color var(--transition-fast);
+    }
+    .surface-card:hover .surface-arrow { transform: translateX(3px); color: #2560FF; }
+    .surface-card-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      color: #17191E;
+      letter-spacing: -0.01em;
+    }
+    .surface-card-desc {
+      font-size: var(--font-size-sm);
+      color: #677285;
+      line-height: var(--line-height-normal);
+    }
+    .surface-card-meta {
+      font-size: 11px;
+      color: var(--color-gray-400);
+      font-weight: var(--font-weight-medium);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      display: flex;
+      gap: var(--spacing-md);
+    }
+    .surface-card-meta span { display: flex; align-items: center; gap: 4px; }
+
+    /* ─────────────────────────────────────────
+       ZONE SYSTEM
+    ───────────────────────────────────────── */
+    .zone-system {
+      margin-bottom: var(--spacing-3xl);
+    }
+    .zone-system-title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: #17191E;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--spacing-sm);
+    }
+    .zone-system-desc {
+      font-size: var(--font-size-sm);
+      color: #677285;
+      line-height: var(--line-height-normal);
+      max-width: 560px;
+      margin-bottom: var(--spacing-2xl);
+    }
+
+    /* Zone comparison table */
+    .zone-table {
+      background: var(--color-white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .zone-table-header {
+      display: grid;
+      grid-template-columns: 180px 1fr 1fr;
+      background: #F9F9FA;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .zt-head {
+      padding: var(--spacing-md) var(--spacing-lg);
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-gray-400);
+    }
+    .zt-head:not(:first-child) { border-left: 1px solid rgba(0,0,0,0.06); }
+    .zone-table-row {
+      display: grid;
+      grid-template-columns: 180px 1fr 1fr;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .zone-table-row:last-child { border-bottom: none; }
+    .zt-zone {
+      padding: var(--spacing-md) var(--spacing-lg);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+    .zt-swatch {
+      width: 12px; height: 12px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .zt-swatch-green    { background: #B8EDBA; }
+    .zt-swatch-peach    { background: #FAC9A0; }
+    .zt-swatch-lavender { background: #C9BFF8; }
+    .zt-swatch-blue     { background: #A6D4F8; }
+    .zt-zone-name {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: #17191E;
+    }
+    .zt-cell {
+      padding: var(--spacing-md) var(--spacing-lg);
+      font-size: var(--font-size-sm);
+      color: #505968;
+      line-height: var(--line-height-normal);
+      border-left: 1px solid rgba(0,0,0,0.06);
+    }
+    .zt-cell-null {
+      color: var(--color-gray-300);
+      font-style: italic;
+      font-size: var(--font-size-xs);
+    }
+
+    /* ─────────────────────────────────────────
+       WHY SECTION
+    ───────────────────────────────────────── */
+    .why-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-lg);
+    }
+    .why-card {
+      background: var(--color-white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--border-radius-lg);
+      padding: var(--spacing-xl);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+    .why-card-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: #17191E;
+      margin-bottom: var(--spacing-sm);
+      letter-spacing: -0.01em;
+    }
+    .why-card-body {
+      font-size: var(--font-size-sm);
+      color: #677285;
+      line-height: var(--line-height-relaxed);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-brand">
+      Docker Hub <span class="nav-brand-dot">·</span><span class="nav-brand-sub">SCS Exploration</span>
+    </a>
+    <div class="nav-tabs">
+      <a href="index.html" class="nav-tab active">Overview</a>
+      <a href="cards.html" class="nav-tab">Cards</a>
+      <a href="header-wireframe.html" class="nav-tab">Headers</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <p class="hero-eyebrow">SCS Design Exploration</p>
+      <h1>One framework.<br>Two surfaces.</h1>
+      <p class="hero-lead">
+        Docker Hub has two primary content surfaces — the card grid you browse, and the header you land on. Right now they speak different design languages. This exploration asks: what if they shared the same zone vocabulary?
+      </p>
+    </div>
+
+    <!-- SURFACE LINKS -->
+    <p class="section-label">Explorations</p>
+    <div class="surfaces">
+
+      <a href="cards.html" class="surface-card">
+        <div class="surface-card-top">
+          <div class="surface-icon surface-icon-cards">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="2" width="8" height="8" rx="1.5" stroke="#2D9568" stroke-width="1.5"/>
+              <rect x="12" y="2" width="8" height="8" rx="1.5" stroke="#2D9568" stroke-width="1.5"/>
+              <rect x="2" y="12" width="8" height="8" rx="1.5" stroke="#2D9568" stroke-width="1.5"/>
+              <rect x="12" y="12" width="8" height="8" rx="1.5" stroke="#2D9568" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="surface-arrow">→</span>
+        </div>
+        <div class="surface-card-title">Card System</div>
+        <div class="surface-card-desc">The browse surface. Seven card types — Official Images, Verified Publishers, Open Source, DHI, Helm Charts, MCP, and Community — unified by a shared three-zone skeleton.</div>
+        <div class="surface-card-meta">
+          <span>7 card types</span>
+          <span>3 zones</span>
+        </div>
+      </a>
+
+      <a href="header-wireframe.html" class="surface-card">
+        <div class="surface-card-top">
+          <div class="surface-icon surface-icon-headers">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+              <rect x="2" y="2" width="18" height="5" rx="1.5" stroke="#2560FF" stroke-width="1.5"/>
+              <rect x="2" y="10" width="11" height="10" rx="1.5" stroke="#2560FF" stroke-width="1.5"/>
+              <rect x="15" y="10" width="5" height="10" rx="1.5" stroke="#2560FF" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <span class="surface-arrow">→</span>
+        </div>
+        <div class="surface-card-title">Header System</div>
+        <div class="surface-card-desc">The detail surface. Four header variants — Private Repo, Private Image/Tag, Public Repo (Verified), and Public Image — built on a four-zone skeleton with identity, chips, metadata, and actions.</div>
+        <div class="surface-card-meta">
+          <span>4 header variants</span>
+          <span>4 zones</span>
+        </div>
+      </a>
+
+    </div>
+
+    <!-- ZONE SYSTEM COMPARISON -->
+    <div class="zone-system">
+      <div class="zone-system-title">The shared zone vocabulary</div>
+      <p class="zone-system-desc">The same zone names and colors apply to both surfaces. A card's "at-a-glance" is the header's chips. A card's "adaptive metadata" is the header's labeled fields. The design logic transfers.</p>
+
+      <div class="zone-table">
+        <div class="zone-table-header">
+          <div class="zt-head">Zone</div>
+          <div class="zt-head">Cards</div>
+          <div class="zt-head">Headers</div>
+        </div>
+        <div class="zone-table-row">
+          <div class="zt-zone">
+            <div class="zt-swatch zt-swatch-green"></div>
+            <span class="zt-zone-name">Identity / Shell</span>
+          </div>
+          <div class="zt-cell">Type label, logo, name, publisher badge, description — the consistent chrome across all 7 types</div>
+          <div class="zt-cell">Avatar, repo name, namespace, description, and trust signals — same structure for all 4 variants</div>
+        </div>
+        <div class="zone-table-row">
+          <div class="zt-zone">
+            <div class="zt-swatch zt-swatch-peach"></div>
+            <span class="zt-zone-name">At-a-glance</span>
+          </div>
+          <div class="zt-cell">Left footer stats — last updated, pull count, star count. Count-based, scannable at a glance</div>
+          <div class="zt-cell">Inline chips (top-right of identity zone) — up to 4 icon+value chips for activity and health signals</div>
+        </div>
+        <div class="zone-table-row">
+          <div class="zt-zone">
+            <div class="zt-swatch zt-swatch-lavender"></div>
+            <span class="zt-zone-name">Adaptive metadata</span>
+          </div>
+          <div class="zt-cell">Right footer — type-specific signals like tools count, ELS support, compliance badges</div>
+          <div class="zt-cell">Labeled field rows — contents differ per view (OS/arch, tag, category, last pushed)</div>
+        </div>
+        <div class="zone-table-row">
+          <div class="zt-zone">
+            <div class="zt-swatch zt-swatch-blue"></div>
+            <span class="zt-zone-name">Actions</span>
+          </div>
+          <div class="zt-cell zt-cell-null">Not present — cards are passive browse items</div>
+          <div class="zt-cell">Primary CTA + secondary slot — adapts per view (pull command, push, customize image, etc.)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WHY -->
+    <p class="section-label">Why this matters</p>
+    <div class="why-section">
+      <div class="why-card">
+        <div class="why-card-title">The grid and the detail page feel disconnected today</div>
+        <div class="why-card-body">When you land on a repo page, the header doesn't visually echo what you just scanned in the card grid. The zones, the rhythm, the information hierarchy — they're all different. Users have to re-orient.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-title">A shared framework means a predictable mental model</div>
+        <div class="why-card-body">If "at-a-glance" always means the same kind of signal — whether it's a chip on a header or a stat in a card footer — users build trust in the pattern. They know where to look before they look.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-title">Seven card types, one skeleton</div>
+        <div class="why-card-body">Official Images, Verified Publishers, DHI, Helm Charts, MCP tools — they all look different today. The zone framework proves they can share the same chrome while their adaptive zones show what makes each type unique.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-card-title">The same logic, applied to headers next</div>
+        <div class="why-card-body">The header work in this exploration takes the card zone vocabulary and asks: does it hold at the detail level? Early answer: yes. Identity is identity. At-a-glance is at-a-glance. The language transfers.</div>
+      </div>
+    </div>
+
+  </div><!-- /page-wrap -->
+</body>
+</html>

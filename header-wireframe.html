@@ -884,9 +884,66 @@
        --color-platform-border: #BFDBFE
        --color-platform-text: #1D4ED8
     ───────────────────────────────────────── */
+
+    /* ─────────────────────────────────────────
+       SHARED NAV
+    ───────────────────────────────────────── */
+    .site-nav {
+      background: var(--color-white);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 0 var(--spacing-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      font-size: 13px;
+      font-weight: var(--font-weight-semibold);
+      color: #17191E;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+    .nav-brand-dot { color: rgba(0,0,0,0.24); margin: 0 2px; }
+    .nav-brand-sub { font-weight: var(--font-weight-normal); color: #677285; }
+    .nav-tabs { display: flex; height: 52px; }
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      height: 52px;
+      padding: 0 var(--spacing-md);
+      font-size: 13px;
+      font-weight: var(--font-weight-medium);
+      color: #677285;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .nav-tab:hover { color: #17191E; }
+    .nav-tab.active { color: #17191E; border-bottom-color: #2560FF; }
+
   </style>
 </head>
 <body>
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-brand">
+      Docker Hub <span class="nav-brand-dot">·</span><span class="nav-brand-sub">SCS Exploration</span>
+    </a>
+    <div class="nav-tabs">
+      <a href="index.html" class="nav-tab">Overview</a>
+      <a href="cards.html" class="nav-tab">Cards</a>
+      <a href="header-wireframe.html" class="nav-tab active">Headers</a>
+    </div>
+  </nav>
 
   <div class="page-title">
     <h1>Header System Wireframe — Four-Zone Structure</h1>

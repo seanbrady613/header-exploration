@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card System Wireframe — SCS Exploration</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', var(--font-family-sans);
+      background: #F9F9FA;
+      color: #17191E;
+      padding-bottom: var(--spacing-3xl);
+    }
+
+    /* ─────────────────────────────────────────
+       SHARED NAV
+    ───────────────────────────────────────── */
+    .site-nav {
+      background: var(--color-white);
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+      padding: 0 var(--spacing-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-brand {
+      font-size: 13px;
+      font-weight: var(--font-weight-semibold);
+      color: #17191E;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+    .nav-brand-dot { color: rgba(0,0,0,0.24); margin: 0 2px; }
+    .nav-brand-sub { font-weight: var(--font-weight-normal); color: #677285; }
+    .nav-tabs { display: flex; height: 52px; }
+    .nav-tab {
+      display: flex;
+      align-items: center;
+      height: 52px;
+      padding: 0 var(--spacing-md);
+      font-size: 13px;
+      font-weight: var(--font-weight-medium);
+      color: #677285;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      transition: color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .nav-tab:hover { color: #17191E; }
+    .nav-tab.active { color: #17191E; border-bottom-color: #2560FF; }
+
+    /* ─────────────────────────────────────────
+       PAGE WRAP + TITLE
+    ───────────────────────────────────────── */
+    .page-wrap {
+      padding: var(--spacing-2xl) var(--spacing-xl);
+      max-width: 1200px;
+    }
+    .page-title { margin-bottom: var(--spacing-2xl); }
+    .page-title h1 {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-gray-900);
+      letter-spacing: -0.02em;
+      margin-bottom: var(--spacing-xs);
+    }
+    .page-title p { font-size: var(--font-size-sm); color: var(--color-gray-500); }
+
+    /* ─────────────────────────────────────────
+       ZONE MAP — CARD ANATOMY
+    ───────────────────────────────────────── */
+    .zone-map-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3xl);
+      margin-bottom: var(--spacing-2xl);
+      padding: var(--spacing-2xl);
+      background: var(--color-white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--border-radius-lg);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    /* Annotated skeleton card */
+    .annotated-card {
+      flex-shrink: 0;
+      position: relative;
+      width: 368px;
+      height: 188px;
+      background: var(--color-white);
+      border: 1.5px solid rgba(0,0,0,0.12);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    /* Zone overlays — pixel-accurate from Figma */
+    .za-block { position: absolute; border-radius: 3px; }
+    .za-green  { background: #B8EDBA; }  /* Unified shell */
+    .za-peach  { background: #FAC9A0; }  /* At-a-glance */
+    .za-lavender { background: #C9BFF8; } /* Adaptive metadata */
+
+    /* Divider line between zones */
+    .za-divider {
+      position: absolute;
+      left: 0; right: 0;
+      height: 1px;
+      background: rgba(0,0,0,0.06);
+    }
+
+    /* Zone legend */
+    .zone-legend {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl);
+      flex: 1;
+    }
+    .legend-item { display: flex; gap: var(--spacing-md); align-items: flex-start; }
+    .legend-swatch {
+      width: 16px; height: 16px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .swatch-green    { background: #B8EDBA; }
+    .swatch-peach    { background: #FAC9A0; }
+    .swatch-lavender { background: #C9BFF8; }
+    .legend-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: #17191E;
+      margin-bottom: 3px;
+      letter-spacing: -0.01em;
+    }
+    .legend-desc { font-size: var(--font-size-sm); color: #677285; line-height: var(--line-height-normal); }
+
+    /* ─────────────────────────────────────────
+       CARD SECTIONS
+    ───────────────────────────────────────── */
+    .cards-content { display: flex; flex-direction: column; gap: var(--spacing-2xl); }
+
+    .card-section {}
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-lg);
+      padding-bottom: var(--spacing-sm);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+    .section-title {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      color: #17191E;
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      font-size: var(--font-size-sm);
+      color: #677285;
+    }
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-md);
+    }
+
+    /* ─────────────────────────────────────────
+       HUB CARD
+    ───────────────────────────────────────── */
+    .hub-card {
+      position: relative;
+      width: 368px;
+      height: 188px;
+      background: var(--color-white);
+      border: 1px solid #C8CFDA;
+      border-radius: 8px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Type label — top-left */
+    .card-type {
+      position: absolute;
+      top: 15px; left: 15px;
+      font-size: 10px;
+      font-weight: var(--font-weight-medium);
+      letter-spacing: 0.15px;
+      color: rgba(0,0,0,0.64);
+      text-transform: uppercase;
+    }
+    .card-type.type-hardened,
+    .card-type.type-helm {
+      background: linear-gradient(145deg, #ab00a4 0%, #7d2eff 30%, #1d63ed 55%, #1c90ed 75%, #88d5c0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Logo */
+    .card-logo {
+      position: absolute;
+      top: 42px; left: 15px;
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: var(--font-weight-bold);
+      color: white;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .logo-nginx    { background: #009900; }
+    .logo-datadog  { background: #632CA6; }
+    .logo-fluent   { background: #0E83CD; }
+    .logo-nodejs   { background: #215732; }
+    .logo-strimzi  { background: #1B3F8A; }
+    .logo-github   { background: #24292F; }
+    .logo-user     { background: #6366F1; }
+
+    /* Name */
+    .card-name {
+      position: absolute;
+      top: 42px; left: 56px;
+      font-size: 18px;
+      font-weight: var(--font-weight-bold);
+      color: #000;
+      line-height: 22px;
+      max-width: 295px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Publisher / badge row */
+    .card-publisher {
+      position: absolute;
+      top: 72px; left: 56px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: var(--font-weight-normal);
+      line-height: 16px;
+    }
+    .card-publisher svg { flex-shrink: 0; }
+    .pub-official  { color: #2D9568; }
+    .pub-verified  { color: #0D4DF2; }
+    .pub-oss       { color: #6D00EB; }
+    .pub-dhi {
+      background: linear-gradient(145deg, #ab00a4 0%, #7d2eff 30%, #1d63ed 55%, #1c90ed 75%, #88d5c0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .pub-namespace { color: rgba(0,0,0,0.56); }
+
+    /* Description */
+    .card-desc {
+      position: absolute;
+      top: 104px; left: 15px;
+      width: 336px;
+      font-size: 12px;
+      color: #393F49;
+      height: 35px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      line-height: 1.5;
+    }
+
+    /* Footer */
+    .card-footer {
+      position: absolute;
+      bottom: 15px;
+      left: 15px; right: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .card-stats { display: flex; align-items: center; gap: 12px; }
+    .card-stat {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: rgba(0,0,0,0.64);
+    }
+    .card-stat svg { opacity: 0.75; }
+    .card-adaptive {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .card-adaptive-icon {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: rgba(0,0,0,0.64);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="site-nav">
+    <a href="index.html" class="nav-brand">
+      Docker Hub <span class="nav-brand-dot">·</span><span class="nav-brand-sub">SCS Exploration</span>
+    </a>
+    <div class="nav-tabs">
+      <a href="index.html" class="nav-tab">Overview</a>
+      <a href="cards.html" class="nav-tab active">Cards</a>
+      <a href="header-wireframe.html" class="nav-tab">Headers</a>
+    </div>
+  </nav>
+
+  <div class="page-wrap">
+
+    <div class="page-title">
+      <h1>Card System Wireframe — Three-Zone Structure</h1>
+      <p>All seven card types share the same three-zone skeleton. Only zone content adapts per type.</p>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         ZONE ANATOMY MAP
+    ════════════════════════════════════════════ -->
+    <div class="zone-map-wrap">
+
+      <!-- Annotated skeleton card — pixel positions match Figma 14145:4363 -->
+      <div class="annotated-card">
+        <!-- Type label zone -->
+        <div class="za-block za-green"  style="top:15px; left:15px; width:66px; height:11px;"></div>
+        <!-- Logo zone -->
+        <div class="za-block za-green"  style="top:42px; left:15px; width:46px; height:46px;"></div>
+        <!-- Name zone -->
+        <div class="za-block za-green"  style="top:42px; left:73px; width:173px; height:22px;"></div>
+        <!-- Publisher zone -->
+        <div class="za-block za-green"  style="top:72px; left:73px; width:75px; height:16px;"></div>
+        <!-- Description zone -->
+        <div class="za-block za-green"  style="top:104px; left:15px; width:336px; height:35px;"></div>
+        <!-- At-a-glance (left footer) -->
+        <div class="za-block za-peach"  style="top:155px; left:15px; width:118px; height:16px;"></div>
+        <!-- Adaptive metadata (right footer) -->
+        <div class="za-block za-lavender" style="top:155px; left:291px; width:60px; height:16px;"></div>
+        <!-- Footer divider -->
+        <div class="za-divider" style="top:143px;"></div>
+      </div>
+
+      <!-- Legend -->
+      <div class="zone-legend">
+        <div class="legend-item">
+          <div class="legend-swatch swatch-green"></div>
+          <div>
+            <div class="legend-title">Unified card shell</div>
+            <div class="legend-desc">Core structure is consistent across all item types, so the grid scans the same regardless of content.</div>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch swatch-peach"></div>
+          <div>
+            <div class="legend-title">At-a-glance</div>
+            <div class="legend-desc">Count-based indicators that reflect real-world usage and currentness — last updated, pulls, stars.</div>
+          </div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-swatch swatch-lavender"></div>
+          <div>
+            <div class="legend-title">Adaptive metadata</div>
+            <div class="legend-desc">Contents change by content type — tools count, ELS support, compliance signals, and more.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CARD SECTIONS
+    ════════════════════════════════════════════ -->
+    <div class="cards-content">
+
+      <!-- TRUSTED CONTENT -->
+      <div class="card-section">
+        <div class="section-header">
+          <span class="section-title">Trusted Content</span>
+          <span class="section-desc">Official Images, Verified Publishers, and Open Source organisations</span>
+        </div>
+        <div class="card-grid">
+
+          <!-- nginx — Docker Official Image -->
+          <div class="hub-card">
+            <span class="card-type">IMAGE</span>
+            <div class="card-logo logo-nginx">N</div>
+            <div class="card-name">nginx</div>
+            <div class="card-publisher pub-official">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1L1.5 3.5v4.5C1.5 10.8 4 13 7 13.5 10 13 12.5 10.8 12.5 8V3.5L7 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M4.5 7.5L6.5 9.5 9.5 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Docker Official Image
+            </div>
+            <p class="card-desc">Official build of Nginx — high-performance web server, reverse proxy, and load balancer used across millions of deployments.</p>
+            <div class="card-footer">
+              <div class="card-stats">
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  9d
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8M4 7l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  1B+
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6L7 9.8 3.8 11.4l.6-3.6L2 5.3l3.6-.5L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  125
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- datadog/agent — Verified Publisher -->
+          <div class="hub-card">
+            <span class="card-type">IMAGE</span>
+            <div class="card-logo logo-datadog">D</div>
+            <div class="card-name">datadog/agent</div>
+            <div class="card-publisher pub-verified">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1l1.5 2.8 3.2.5-2.3 2.2.5 3.2L7 8.3 4.1 9.7l.5-3.2L2.3 4.3l3.2-.5L7 1z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+                <path d="M5 7l1.5 1.5 2.5-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Datadog
+            </div>
+            <p class="card-desc">The Datadog Agent is open-source software that collects events and metrics from your hosts, sending them to Datadog for monitoring.</p>
+            <div class="card-footer">
+              <div class="card-stats">
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  9d
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8M4 7l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  1B+
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6L7 9.8 3.8 11.4l.6-3.6L2 5.3l3.6-.5L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  125
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- fluent/fluent-bit — Open Source Org -->
+          <div class="hub-card">
+            <span class="card-type">IMAGE</span>
+            <div class="card-logo logo-fluent">F</div>
+            <div class="card-name">fluent/fluent-bit</div>
+            <div class="card-publisher pub-oss">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M7 4.5C7 4.5 5 5.5 5 7s2 2.5 2 2.5M7 4.5C7 4.5 9 5.5 9 7S7 9.5 7 9.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              Fluent organisation: Fluentd project
+            </div>
+            <p class="card-desc">Fluent Bit is a fast and lightweight telemetry agent for logs, metrics, and traces for Linux, macOS, Windows, and BSDs.</p>
+            <div class="card-footer">
+              <div class="card-stats">
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  9d
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8M4 7l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  1B+
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6L7 9.8 3.8 11.4l.6-3.6L2 5.3l3.6-.5L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  125
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- HARDENED CATALOG -->
+      <div class="card-section">
+        <div class="section-header">
+          <span class="section-title">Hardened Catalog</span>
+          <span class="section-desc">Docker Hardened Images and Helm Charts with reduced attack surface</span>
+        </div>
+        <div class="card-grid">
+
+          <!-- Node.js — Hardened Image (DHI) -->
+          <div class="hub-card">
+            <span class="card-type type-hardened">HARDENED IMAGE</span>
+            <div class="card-logo logo-nodejs">N</div>
+            <div class="card-name">Node.js</div>
+            <div class="card-publisher pub-dhi">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.5L8.5 3.5 11 3l-.5 2.5 2 1.5-2 1.5.5 2.5L8.5 10 7 12 5.5 10 3 10.5l.5-2.5L1.5 6.5 3.5 5 3 2.5l2.5.5L7 1.5z" stroke="url(#dhi-grad)" stroke-width="1.2" stroke-linejoin="round"/>
+                <defs><linearGradient id="dhi-grad" x1="0" y1="0" x2="14" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ab00a4"/><stop offset="50%" stop-color="#1d63ed"/><stop offset="100%" stop-color="#88d5c0"/></linearGradient></defs>
+              </svg>
+              DHI
+            </div>
+            <p class="card-desc">Docker's hardened Node.js image with reduced attack surface, continuous vulnerability scanning, and SLA-backed security.</p>
+            <div class="card-footer">
+              <div class="card-stats">
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  9d
+                </span>
+              </div>
+              <div class="card-adaptive">
+                <span class="card-adaptive-icon">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="1.5" y="1.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 5h5M4.5 7.5h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  ELS
+                </span>
+                <span class="card-adaptive-icon">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.5l2.5 2.5 5.5-5.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/></svg>
+                  4
+                </span>
+                <span class="card-adaptive-icon">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5L8.5 4l3 .5-2 2 .5 3L7 8.3 4 10 4.5 7l-2-2 3-.5L7 1.5z" stroke="currentColor" stroke-width="1.2"/></svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Strimzi Kafka — Helm Chart (DHI) -->
+          <div class="hub-card">
+            <span class="card-type type-helm">HELM CHART</span>
+            <div class="card-logo logo-strimzi">S</div>
+            <div class="card-name" style="font-size:15px; top:46px;">Strimzi Kafka Operator Helm chart</div>
+            <div class="card-publisher pub-dhi">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.5L8.5 3.5 11 3l-.5 2.5 2 1.5-2 1.5.5 2.5L8.5 10 7 12 5.5 10 3 10.5l.5-2.5L1.5 6.5 3.5 5 3 2.5l2.5.5L7 1.5z" stroke="url(#dhi-grad2)" stroke-width="1.2" stroke-linejoin="round"/>
+                <defs><linearGradient id="dhi-grad2" x1="0" y1="0" x2="14" y2="14" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#ab00a4"/><stop offset="50%" stop-color="#1d63ed"/><stop offset="100%" stop-color="#88d5c0"/></linearGradient></defs>
+              </svg>
+              DHI
+            </div>
+            <p class="card-desc">Strimzi provides a way to run an Apache Kafka cluster on Kubernetes in various deployment configurations with hardened images.</p>
+            <div class="card-footer">
+              <div class="card-stats">
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  9d
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- MCP -->
+      <div class="card-section">
+        <div class="section-header">
+          <span class="section-title">MCP</span>
+          <span class="section-desc">Model Context Protocol servers for AI tool integration</span>
+        </div>
+        <div class="card-grid">
+
+          <!-- GitHub Official — MCP -->
+          <div class="hub-card">
+            <span class="card-type">MCP</span>
+            <div class="card-logo logo-github">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="white"><path fill-rule="evenodd" d="M10 0C4.477 0 0 4.484 0 10.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 10 4.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 20 10.017C20 4.484 15.522 0 10 0z"/></svg>
+            </div>
+            <div class="card-name">GitHub Official</div>
+            <div class="card-publisher pub-namespace">github</div>
+            <p class="card-desc">GitHub's official MCP server providing tools to interact with repositories, issues, pull requests, and GitHub Actions workflows.</p>
+            <div class="card-footer">
+              <div class="card-stats">
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  9d
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8M4 7l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  1B+
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6L7 9.8 3.8 11.4l.6-3.6L2 5.3l3.6-.5L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  125
+                </span>
+              </div>
+              <div class="card-adaptive">
+                <span class="card-adaptive-icon">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="5" cy="3" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="11" r="1.5" stroke="currentColor" stroke-width="1.2"/><circle cx="9" cy="3" r="1.5" stroke="currentColor" stroke-width="1.2"/><path d="M5 4.5v5M9 4.5v4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  4
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- COMMUNITY -->
+      <div class="card-section">
+        <div class="section-header">
+          <span class="section-title">Community</span>
+          <span class="section-desc">User-published images from the Docker Hub community</span>
+        </div>
+        <div class="card-grid">
+
+          <!-- kirill145/foodgram_gateway — basic user image -->
+          <div class="hub-card">
+            <span class="card-type">IMAGE</span>
+            <div class="card-logo logo-user">K</div>
+            <div class="card-name">kirill145/foodgram_gateway</div>
+            <div class="card-publisher pub-namespace">kirill145</div>
+            <p class="card-desc">Gateway service for the Foodgram application — a social platform for sharing cooking recipes and meal plans.</p>
+            <div class="card-footer">
+              <div class="card-stats">
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.2"/><path d="M7 4v3l2 1.5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  9d
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v8M4 7l3 3 3-3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 11h10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                  1B+
+                </span>
+                <span class="card-stat">
+                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6L7 9.8 3.8 11.4l.6-3.6L2 5.3l3.6-.5L7 1.5z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
+                  125
+                </span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div><!-- /cards-content -->
+  </div><!-- /page-wrap -->
+
+</body>
+</html>
