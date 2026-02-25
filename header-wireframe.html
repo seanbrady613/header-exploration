@@ -37,48 +37,189 @@
     }
 
     /* ─────────────────────────────────────────
-       ZONE LEGEND
+       ZONE EXPLAINER
     ───────────────────────────────────────── */
-    .zone-legend {
+    .explainer {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-3xl);
+      margin-bottom: var(--spacing-3xl);
+      padding: var(--spacing-2xl);
+      background: var(--color-white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--border-radius-lg);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+
+    /* ── Schema card (left side) ── */
+    .schema-card {
+      flex-shrink: 0;
+      width: 300px;
+      background: var(--color-white);
+      border: 1.5px solid rgba(0,0,0,0.12);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+    }
+    .schema-z1 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 16px;
+      background: #B8EDBA; /* Zone 1 — green */
+      justify-content: space-between;
+    }
+    .schema-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .schema-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: rgba(0,0,0,0.15);
+      flex-shrink: 0;
+    }
+    .schema-text { flex: 1; }
+    .schema-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.18);
+      margin-bottom: 5px;
+    }
+    .schema-bar:last-child { margin-bottom: 0; }
+    .schema-bar-title { width: 55%; }
+    .schema-bar-sub   { width: 72%; height: 6px; background: rgba(0,0,0,0.1); }
+    .schema-chips-row {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .schema-chip-pill {
+      height: 16px;
+      width: 44px;
+      border-radius: 20px;
+      background: #FAC9A0; /* Zone 2 — peach */
+      border: 1.5px solid rgba(0,0,0,0.14);
+    }
+    .schema-lower {
+      display: grid;
+      grid-template-columns: 1fr 76px;
+      border-top: 1.5px solid rgba(0,0,0,0.1);
+    }
+    .schema-z3 {
+      padding: 12px 14px;
+      background: #C9BFF8; /* Zone 3 — lavender */
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .schema-field-row {
+      height: 7px;
+      border-radius: 3px;
+      background: rgba(0,0,0,0.15);
+    }
+    .schema-z4 {
+      padding: 12px 10px;
+      background: #A6D4F8; /* Zone 4 — blue */
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-left: 1.5px solid rgba(0,0,0,0.1);
+    }
+    .schema-btn-block {
+      height: 22px;
+      border-radius: 3px;
+      background: rgba(0,0,0,0.22);
+    }
+    .schema-btn-outline {
+      height: 22px;
+      border-radius: 3px;
+      background: rgba(0,0,0,0.08);
+      border: 1.5px solid rgba(0,0,0,0.2);
+    }
+    .schema-tabs {
+      display: flex;
+      gap: 0;
+      border-top: 1.5px solid rgba(0,0,0,0.1);
+      padding: 0 14px;
+      background: var(--color-white);
+    }
+    .schema-tab {
+      height: 28px;
+      width: 40px;
+      margin-right: 8px;
+      display: flex;
+      align-items: center;
+    }
+    .schema-tab-line {
+      height: 5px;
+      width: 32px;
+      border-radius: 2px;
+      background: rgba(0,0,0,0.1);
+    }
+    .schema-tab-line-active {
+      background: #2560FF;
+    }
+
+    /* ── Legend items (right side) ── */
+    .explainer-legend {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xl) var(--spacing-3xl);
+      flex: 1;
+    }
+    .ex-item {
+      display: flex;
+      gap: var(--spacing-md);
+      align-items: flex-start;
+    }
+    .ex-swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ex-swatch-green   { background: #B8EDBA; }
+    .ex-swatch-peach   { background: #FAC9A0; }
+    .ex-swatch-lavender{ background: #C9BFF8; }
+    .ex-swatch-blue    { background: #A6D4F8; }
+    .ex-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: #17191E;
+      margin-bottom: 4px;
+      letter-spacing: -0.01em;
+    }
+    .ex-desc {
+      font-size: var(--font-size-sm);
+      color: #677285;
+      line-height: var(--line-height-normal);
+    }
+
+    /* ── View accent legend ── */
+    .accent-legend {
       display: flex;
       align-items: center;
       gap: var(--spacing-lg);
-      margin-bottom: var(--spacing-2xl);
-      padding: var(--spacing-md) var(--spacing-lg);
-      background: var(--color-white);
-      border: 1px solid var(--border-color);
-      border-radius: var(--border-radius-md);
-      box-shadow: var(--shadow-sm);
+      margin-bottom: var(--spacing-xl);
     }
-    .legend-label {
-      font-size: var(--font-size-xs);
-      font-weight: var(--font-weight-semibold);
-      color: var(--color-gray-500);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    .legend-items {
-      display: flex;
-      gap: var(--spacing-lg);
-      flex-wrap: wrap;
-    }
-    .legend-item {
+    .accent-item {
       display: flex;
       align-items: center;
       gap: var(--spacing-xs);
       font-size: var(--font-size-xs);
-      color: var(--color-gray-600);
+      color: #677285;
     }
-    .legend-swatch {
-      width: 10px;
-      height: 10px;
+    .accent-swatch {
+      width: 16px;
+      height: 3px;
       border-radius: 2px;
-      flex-shrink: 0;
     }
-    .swatch-amber { background: var(--color-warning); }
-    .swatch-green { background: var(--color-success); }
-    .swatch-annotation { background: var(--color-gray-300); }
+    .accent-swatch-amber { background: var(--color-warning); }
+    .accent-swatch-green { background: var(--color-success); }
 
     /* ─────────────────────────────────────────
        VIEW STACK
@@ -136,19 +277,7 @@
     }
     .zone:first-child { border-top: none; }
 
-    /* Zone annotation — top-right, wireframe annotation only */
-    .zone-annotation {
-      position: absolute;
-      top: var(--spacing-sm);
-      right: var(--spacing-md);
-      font-size: 10px;       /* MISSING TOKEN: --font-size-2xs */
-      font-weight: var(--font-weight-semibold);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--color-gray-300);
-      pointer-events: none;
-      user-select: none;
-    }
+    /* Zone annotations removed — see explainer section above the cards */
 
     /* ─────────────────────────────────────────
        ZONE 1 — IDENTITY
@@ -423,21 +552,23 @@
 
     /* OS / Arch select */
     .arch-select {
-      height: 28px;
-      padding: 0 24px 0 var(--spacing-sm);
-      border: 1px solid var(--color-gray-300);
+      height: 36px;
+      width: 100%;
+      padding: 0 28px 0 var(--spacing-md);
+      border: 1px solid rgba(0,0,0,0.28);
       border-radius: var(--border-radius-sm);
-      font-family: var(--font-family-sans);
-      font-size: var(--font-size-xs);
-      font-weight: var(--font-weight-semibold);
-      color: var(--color-gray-700);
-      background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B6B6B' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 7px center;
+      font-family: 'Inter', var(--font-family-sans);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: #17191E;
+      background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B6B6B' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 10px center;
       appearance: none;
       cursor: pointer;
       transition: border-color var(--transition-fast);
+      letter-spacing: 0.4px;
     }
-    .arch-select:hover { border-color: var(--color-gray-500); }
-    .arch-select:focus { outline: none; border-color: var(--color-primary); }
+    .arch-select:hover { border-color: rgba(0,0,0,0.45); }
+    .arch-select:focus { outline: none; border-color: #2560FF; }
 
     /* Health score badge */
     .health-badge {
@@ -630,13 +761,79 @@
     <p>All three views share the identical four-zone skeleton. Only zone content changes per view.</p>
   </div>
 
-  <div class="zone-legend">
-    <span class="legend-label">Legend</span>
-    <div class="legend-items">
-      <span class="legend-item"><span class="legend-swatch swatch-amber"></span>Amber border = Private view</span>
-      <span class="legend-item"><span class="legend-swatch swatch-green"></span>Green border = Public view</span>
-      <span class="legend-item"><span class="legend-swatch swatch-annotation"></span>Z1–Z4 = Zone annotation (wireframe only)</span>
+  <!-- ZONE EXPLAINER -->
+  <div class="explainer">
+    <!-- Schematic card diagram -->
+    <div class="schema-card">
+      <div class="schema-z1">
+        <div class="schema-identity">
+          <div class="schema-avatar"></div>
+          <div class="schema-text">
+            <div class="schema-bar schema-bar-title"></div>
+            <div class="schema-bar schema-bar-sub"></div>
+          </div>
+        </div>
+        <div class="schema-chips-row">
+          <div class="schema-chip-pill"></div>
+          <div class="schema-chip-pill"></div>
+          <div class="schema-chip-pill"></div>
+        </div>
+      </div>
+      <div class="schema-lower">
+        <div class="schema-z3">
+          <div class="schema-field-row" style="width:80%"></div>
+          <div class="schema-field-row" style="width:95%"></div>
+          <div class="schema-field-row" style="width:60%"></div>
+        </div>
+        <div class="schema-z4">
+          <div class="schema-btn-block"></div>
+          <div class="schema-btn-outline"></div>
+        </div>
+      </div>
+      <div class="schema-tabs">
+        <div class="schema-tab"><div class="schema-tab-line schema-tab-line-active"></div></div>
+        <div class="schema-tab"><div class="schema-tab-line"></div></div>
+        <div class="schema-tab"><div class="schema-tab-line"></div></div>
+      </div>
     </div>
+
+    <!-- Legend -->
+    <div class="explainer-legend">
+      <div class="ex-item">
+        <div class="ex-swatch ex-swatch-green"></div>
+        <div>
+          <div class="ex-title">Identity</div>
+          <div class="ex-desc">Consistent across all views. Avatar, name, and trust signals orient the user immediately.</div>
+        </div>
+      </div>
+      <div class="ex-item">
+        <div class="ex-swatch ex-swatch-lavender"></div>
+        <div>
+          <div class="ex-title">Adaptive metadata</div>
+          <div class="ex-desc">Labeled fields that change per view — only the fields relevant to this content type are shown.</div>
+        </div>
+      </div>
+      <div class="ex-item">
+        <div class="ex-swatch ex-swatch-peach"></div>
+        <div>
+          <div class="ex-title">At-a-glance</div>
+          <div class="ex-desc">Up to 4 chips showing health and activity. Icons only — no text labels — for fast scanning.</div>
+        </div>
+      </div>
+      <div class="ex-item">
+        <div class="ex-swatch ex-swatch-blue"></div>
+        <div>
+          <div class="ex-title">Contextual actions</div>
+          <div class="ex-desc">One primary CTA, one secondary. The action adapts to what each view needs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW ACCENT LEGEND -->
+  <div class="accent-legend">
+    <span class="accent-item"><span class="accent-swatch accent-swatch-amber"></span>Amber left border = Private</span>
+    <span class="accent-item"><span class="accent-swatch accent-swatch-green"></span>Green left border = Public</span>
   </div>
 
   <div class="view-stack">
@@ -650,7 +847,6 @@
 
         <!-- ZONE 1 — IDENTITY + AT-A-GLANCE -->
         <div class="zone">
-          <span class="zone-annotation">Z1 · IDENTITY &nbsp;·&nbsp; Z2 · AT A GLANCE</span>
           <div class="z1-outer">
             <div class="z1-inner">
               <div class="avatar avatar-dark">A</div>
@@ -693,7 +889,6 @@
         <div class="zone-3-4">
 
           <div class="zone-3">
-            <span class="zone-annotation">Z3 · METADATA</span>
             <div class="field-list">
               <div class="field-row">
                 <span class="field-label">Mirror of</span>
@@ -713,7 +908,6 @@
           </div>
 
           <div class="zone-4">
-            <span class="zone-annotation">Z4 · ACTIONS</span>
             <button class="btn-primary">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
                 <path d="M2 7h10M8.5 3.5L12 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -757,7 +951,6 @@
 
         <!-- ZONE 1 — IDENTITY + AT-A-GLANCE -->
         <div class="zone">
-          <span class="zone-annotation">Z1 · IDENTITY &nbsp;·&nbsp; Z2 · AT A GLANCE</span>
           <div class="z1-outer">
             <div class="z1-inner">
               <div class="avatar avatar-dark">A</div>
@@ -807,7 +1000,6 @@
         <div class="zone-3-4">
 
           <div class="zone-3">
-            <span class="zone-annotation">Z3 · METADATA</span>
             <div class="field-list">
               <div class="field-row">
                 <span class="field-label">Aliases</span>
@@ -818,16 +1010,6 @@
                     <span class="alias-chip">1.19-dev</span>
                     <span class="alias-chip">1.19.4-dev</span>
                   </div>
-                </div>
-              </div>
-              <div class="field-row">
-                <span class="field-label">OS / Arch</span>
-                <div class="field-value">
-                  <select class="arch-select">
-                    <option>linux / amd64</option>
-                    <option>linux / arm64</option>
-                    <option>linux / arm/v7</option>
-                  </select>
                 </div>
               </div>
               <div class="field-row">
@@ -867,15 +1049,12 @@
           </div>
 
           <div class="zone-4">
-            <span class="zone-annotation">Z4 · ACTIONS</span>
             <button class="btn-primary">Customize image</button>
-            <button class="btn-ghost">
-              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
-                <rect x="4.5" y="4.5" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/>
-                <path d="M1.5 8.5V2.5c0-.55.45-1 1-1h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-              </svg>
-              Copy pull command
-            </button>
+            <select class="arch-select">
+              <option>linux / amd64</option>
+              <option>linux / arm64</option>
+              <option>linux / arm/v7</option>
+            </select>
             <div class="overflow-row">
               <button class="btn-overflow">···</button>
               <span class="overflow-hint">Copy digest · Registry</span>
@@ -904,7 +1083,6 @@
 
         <!-- ZONE 1 — IDENTITY + AT-A-GLANCE -->
         <div class="zone">
-          <span class="zone-annotation">Z1 · IDENTITY &nbsp;·&nbsp; Z2 · AT A GLANCE</span>
           <div class="z1-outer">
             <div class="z1-inner">
               <div class="avatar avatar-mid">D</div>
@@ -957,7 +1135,6 @@
         <div class="zone-3-4">
 
           <div class="zone-3">
-            <span class="zone-annotation">Z3 · METADATA</span>
             <div class="field-list">
               <div class="field-row">
                 <span class="field-label">Description</span>
@@ -979,7 +1156,6 @@
           </div>
 
           <div class="zone-4">
-            <span class="zone-annotation">Z4 · ACTIONS</span>
             <button class="btn-primary">
               Use this image
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
@@ -1015,7 +1191,6 @@
 
         <!-- ZONE 1 — IDENTITY + AT-A-GLANCE -->
         <div class="zone">
-          <span class="zone-annotation">Z1 · IDENTITY &nbsp;·&nbsp; Z2 · AT A GLANCE</span>
           <div class="z1-outer">
             <div class="z1-inner">
               <div class="avatar" style="background:#C0392B;">P</div>
@@ -1062,7 +1237,6 @@
         <div class="zone-3-4">
 
           <div class="zone-3">
-            <span class="zone-annotation">Z3 · METADATA</span>
             <div class="field-list">
               <div class="field-row">
                 <span class="field-label">Description</span>
@@ -1082,7 +1256,6 @@
           </div>
 
           <div class="zone-4">
-            <span class="zone-annotation">Z4 · ACTIONS</span>
             <button class="btn-primary">
               Use this image
               <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
