@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header Exploration — Direction Comparison</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-family-sans);
+      background: var(--color-gray-100);
+      color: var(--color-gray-900);
+      padding: var(--spacing-2xl) var(--spacing-3xl);
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      margin-bottom: var(--spacing-3xl);
+      padding-bottom: var(--spacing-xl);
+      border-bottom: var(--border-width-thin) solid var(--border-color);
+    }
+    .page-header h1 {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-gray-900);
+      margin-bottom: var(--spacing-xs);
+    }
+    .page-header p {
+      font-size: var(--font-size-sm);
+      color: var(--color-gray-600);
+      line-height: var(--line-height-normal);
+    }
+
+    /* ── DIRECTION SECTION ── */
+    .direction {
+      margin-bottom: var(--spacing-3xl);
+    }
+    .direction-meta {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-xl);
+      margin-bottom: var(--spacing-lg);
+    }
+    .direction-label {
+      font-size: 10px;
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--color-gray-400);
+      white-space: nowrap;
+      padding-top: 3px;
+    }
+    .direction-info h2 {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-gray-900);
+      margin-bottom: var(--spacing-xs);
+    }
+    .direction-info p {
+      font-size: var(--font-size-sm);
+      color: var(--color-gray-600);
+      line-height: var(--line-height-normal);
+      max-width: 640px;
+    }
+    .tradeoff {
+      display: inline-block;
+      margin-top: var(--spacing-sm);
+      font-size: 12px;
+      color: var(--color-gray-500);
+      font-style: italic;
+    }
+
+    .variants {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+    .variant-wrap {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+    }
+    .variant-tag {
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-gray-400);
+      width: 120px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    /* ── SHARED CARD SHELL ── */
+    .header-card {
+      background: var(--color-white);
+      border: var(--border-width-thin) solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+      flex: 1;
+    }
+
+    /* ── SHARED ATOMS ── */
+
+    /* Thumbnail */
+    .thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--border-radius-md);
+      background: var(--color-gray-800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 28px;
+      overflow: hidden;
+    }
+    .thumb.rocket { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+    .thumb.wrench { background: var(--color-gray-800); }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      font-size: 12px;
+      color: var(--color-primary);
+      padding: var(--spacing-sm) var(--spacing-lg);
+      border-bottom: var(--border-width-thin) solid var(--color-gray-200);
+    }
+    .breadcrumb span { color: var(--color-gray-500); margin: 0 4px; }
+
+    /* Badge */
+    .badge-verified {
+      width: 18px;
+      height: 18px;
+      background: var(--color-primary);
+      border-radius: var(--border-radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 10px;
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+
+    /* Chips */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      height: 20px;
+      padding: 0 var(--spacing-sm);
+      border-radius: var(--border-radius-full);
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .chip-platform { background: #EEF2FF; color: #4338CA; }
+    .chip-compliance { background: #F0FDF4; color: #166534; }
+    .chip-version { background: var(--color-primary-bg); color: var(--color-primary-dark); }
+    .chip-private { background: var(--color-gray-100); color: var(--color-gray-700); border: 1px solid var(--border-color); }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--color-primary);
+      color: white;
+      border: none;
+      padding: 8px var(--spacing-md);
+      border-radius: var(--border-radius-sm);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+    .btn-secondary {
+      background: none;
+      color: var(--color-primary);
+      border: none;
+      padding: 8px var(--spacing-md);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-ghost {
+      background: none;
+      color: var(--color-gray-600);
+      border: var(--border-width-thin) solid var(--border-color);
+      padding: 8px var(--spacing-md);
+      border-radius: var(--border-radius-sm);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-icon {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: var(--border-width-thin) solid var(--border-color);
+      border-radius: var(--border-radius-sm);
+      cursor: pointer;
+      color: var(--color-gray-600);
+    }
+
+    /* Health badge */
+    .health {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--border-radius-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: var(--font-weight-bold);
+    }
+    .health-a { background: var(--color-success); color: white; }
+    .health-b { background: #DCFCE7; color: #166534; border: 1.5px solid #86EFAC; }
+
+    /* Digest */
+    .digest {
+      font-family: var(--font-family-mono);
+      font-size: 11px;
+      color: var(--color-gray-600);
+      background: var(--color-gray-100);
+      padding: 2px 6px;
+      border-radius: var(--border-radius-sm);
+    }
+
+
+    /* ════════════════════════════════════════════
+       DIRECTION 1 — ANCHORED ZONES
+    ════════════════════════════════════════════ */
+
+    .d1-card .breadcrumb { }
+
+    .d1-body {
+      display: flex;
+      align-items: stretch;
+      padding: var(--spacing-lg);
+      gap: var(--spacing-xl);
+    }
+
+    .d1-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+      flex: 1;
+    }
+
+    .d1-info { flex: 1; }
+
+    .d1-namespace {
+      font-size: 11px;
+      color: var(--color-gray-500);
+      margin-bottom: 2px;
+      font-family: var(--font-family-mono);
+    }
+
+    .d1-name-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-bottom: var(--spacing-sm);
+      flex-wrap: wrap;
+    }
+
+    .d1-name {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-gray-900);
+      line-height: var(--line-height-tight);
+    }
+
+    .d1-chips {
+      display: flex;
+      gap: var(--spacing-xs);
+      flex-wrap: wrap;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .d1-desc {
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-600);
+      line-height: var(--line-height-normal);
+    }
+
+    .d1-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--spacing-sm);
+      flex-shrink: 0;
+      padding-left: var(--spacing-xl);
+      border-left: var(--border-width-thin) solid var(--color-gray-200);
+      min-width: 160px;
+      justify-content: flex-start;
+    }
+
+    .d1-strip {
+      display: flex;
+      border-top: var(--border-width-thin) solid var(--color-gray-200);
+      background: var(--color-gray-100);
+    }
+
+    .d1-stat {
+      flex: 1;
+      padding: 10px var(--spacing-md);
+      border-right: var(--border-width-thin) solid var(--color-gray-200);
+    }
+    .d1-stat:last-child { border-right: none; }
+
+    .d1-stat-label {
+      font-size: 10px;
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-gray-500);
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .d1-stat-value {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-gray-900);
+    }
+
+    .d1-stat-value.empty {
+      color: var(--color-gray-400);
+      font-weight: var(--font-weight-normal);
+    }
+
+    /* ════════════════════════════════════════════
+       DIRECTION 2 — INLINE DENSITY
+    ════════════════════════════════════════════ */
+
+    .d2-body {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+      padding: var(--spacing-lg);
+    }
+
+    .d2-identity { flex: 1; }
+
+    .d2-top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    .d2-namespace {
+      font-size: 11px;
+      color: var(--color-gray-500);
+      font-family: var(--font-family-mono);
+      margin-bottom: 2px;
+    }
+
+    .d2-name-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .d2-name {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-gray-900);
+      line-height: var(--line-height-tight);
+    }
+
+    .d2-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      flex-shrink: 0;
+    }
+
+    .d2-chips {
+      display: flex;
+      gap: var(--spacing-xs);
+      flex-wrap: wrap;
+      margin: var(--spacing-sm) 0;
+      align-items: center;
+    }
+
+    .d2-meta-row {
+      font-size: 12px;
+      color: var(--color-gray-600);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      flex-wrap: wrap;
+      margin-top: var(--spacing-sm);
+    }
+
+    .d2-meta-row .dot {
+      color: var(--color-gray-300);
+    }
+
+    .d2-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .d2-meta-label {
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-gray-700);
+    }
+
+    .d2-desc {
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-600);
+      line-height: var(--line-height-normal);
+      margin-top: var(--spacing-xs);
+    }
+
+    /* ════════════════════════════════════════════
+       DIRECTION 3 — EDITORIAL
+    ════════════════════════════════════════════ */
+
+    .d3-card .breadcrumb {
+      background: var(--color-white);
+    }
+
+    .d3-body {
+      padding: var(--spacing-lg) var(--spacing-xl);
+    }
+
+    .d3-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .d3-identity {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+      flex: 1;
+    }
+
+    .d3-thumb {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--border-radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 32px;
+      overflow: hidden;
+    }
+    .d3-thumb.rocket { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+    .d3-thumb.wrench { background: var(--color-gray-800); }
+
+    .d3-info { flex: 1; }
+
+    .d3-name-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      margin-bottom: 4px;
+    }
+
+    .d3-name {
+      font-size: 26px;
+      font-weight: var(--font-weight-bold);
+      color: var(--color-gray-900);
+      line-height: var(--line-height-tight);
+    }
+
+    .d3-namespace {
+      font-size: 12px;
+      color: var(--color-gray-500);
+      font-family: var(--font-family-mono);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .d3-desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-gray-700);
+      line-height: var(--line-height-normal);
+      margin-bottom: var(--spacing-sm);
+      max-width: 560px;
+    }
+
+    .d3-chips {
+      display: flex;
+      gap: var(--spacing-xs);
+      flex-wrap: wrap;
+    }
+
+    .d3-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      flex-shrink: 0;
+    }
+
+    .d3-footer {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+      padding-top: var(--spacing-md);
+      border-top: var(--border-width-thin) solid var(--color-gray-200);
+      margin-top: var(--spacing-md);
+    }
+
+    .d3-foot-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--color-gray-600);
+    }
+
+    .d3-foot-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-gray-400);
+    }
+
+    .d3-foot-value {
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-gray-800);
+    }
+
+    .d3-foot-empty {
+      font-size: 12px;
+      color: var(--color-gray-400);
+      font-style: italic;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="page-header">
+    <h1>Header Exploration</h1>
+    <p>Three directions for a unified Docker Hub repository header — each applied to Private Repo, Image Detail, and Public Repo contexts.</p>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       DIRECTION 1 — ANCHORED ZONES
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="direction">
+    <div class="direction-meta">
+      <div class="direction-label">Direction 1</div>
+      <div class="direction-info">
+        <h2>Anchored Zones</h2>
+        <p>Hard two-zone layout: identity always left, actions always top-right separated by a divider. A consistent bottom strip carries all metadata — always present, fields populated or greyed by context. Name is always the friendly name; namespace/tag live below it as secondary labels.</p>
+        <span class="tradeoff">Trade-off: Predictable and data-friendly, but the bottom strip can feel heavy when few fields are populated.</span>
+      </div>
+    </div>
+
+    <div class="variants">
+
+      <!-- D1 Private Repo -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Private Repo</div>
+        <div class="header-card d1-card">
+          <div class="breadcrumb">Repositories <span>/</span> dhi-cert-manager-acmesolver <span>/</span> General</div>
+          <div class="d1-body">
+            <div class="d1-identity">
+              <div class="thumb rocket">🚀</div>
+              <div class="d1-info">
+                <div class="d1-namespace">projectsteam/dhi-cert-manager-acmesolver</div>
+                <div class="d1-name-row">
+                  <span class="d1-name">cert-manager-acmesolver</span>
+                  <span class="badge-verified">✓</span>
+                  <span class="chip chip-private">Private</span>
+                </div>
+                <div class="d1-chips">
+                  <span class="chip chip-platform">LINUX/AMD64</span>
+                  <span class="chip chip-platform">LINUX/ARM64</span>
+                </div>
+                <div class="d1-desc">Cert-manager ACME solver for automated TLS certificate management in Kubernetes environments.</div>
+              </div>
+            </div>
+            <div class="d1-actions">
+              <button class="btn-primary">Customize image</button>
+              <button class="btn-secondary">How it works</button>
+            </div>
+          </div>
+          <div class="d1-strip">
+            <div class="d1-stat">
+              <div class="d1-stat-label">Size</div>
+              <div class="d1-stat-value">1.4 GB</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Last pushed</div>
+              <div class="d1-stat-value">20 hours ago</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Pulls</div>
+              <div class="d1-stat-value">—</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Stars</div>
+              <div class="d1-stat-value">—</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Vulnerabilities</div>
+              <div class="d1-stat-value empty">Not scanned</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Health</div>
+              <div class="d1-stat-value"><span class="health health-b">B</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D1 Image Detail -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Image Detail</div>
+        <div class="header-card d1-card">
+          <div class="breadcrumb">Repositories <span>/</span> dhi-cert-manager-acmesolver <span>/</span> Tags <span>/</span> 1-debian13-dev</div>
+          <div class="d1-body">
+            <div class="d1-identity">
+              <div class="thumb rocket">🚀</div>
+              <div class="d1-info">
+                <div class="d1-namespace">projectsteam/dhi-cert-manager-acmesolver:1-debian13-dev</div>
+                <div class="d1-name-row">
+                  <span class="d1-name">cert-manager-acmesolver</span>
+                  <span class="badge-verified">✓</span>
+                  <span class="chip chip-platform">MULTI-PLATFORM</span>
+                </div>
+                <div class="d1-chips">
+                  <span style="font-size:11px;color:var(--color-gray-500);margin-right:2px;">Also known as</span>
+                  <span class="chip chip-version">1-DEV</span>
+                  <span class="chip chip-version">1.19-DEBIAN13-DEV</span>
+                  <span class="chip chip-version">1.19-DEV</span>
+                  <span class="chip chip-version">1.19.4-DEV</span>
+                </div>
+                <div class="d1-desc">cert-manager acmesolver 1.19.x (dev) — linux/amd64</div>
+              </div>
+            </div>
+            <div class="d1-actions">
+              <button class="btn-primary">Customize image</button>
+              <button class="btn-icon">⋮</button>
+            </div>
+          </div>
+          <div class="d1-strip">
+            <div class="d1-stat">
+              <div class="d1-stat-label">Compressed size</div>
+              <div class="d1-stat-value">33.5 MB</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Last pushed</div>
+              <div class="d1-stat-value">20 hours ago</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Type</div>
+              <div class="d1-stat-value">Image</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Vulnerabilities</div>
+              <div class="d1-stat-value" style="color:var(--color-success)">None found</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Health</div>
+              <div class="d1-stat-value"><span class="health health-a">A</span></div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Manifest digest</div>
+              <div class="d1-stat-value"><span class="digest">sha256:c036a2e2…</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D1 Public Repo -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Public Repo</div>
+        <div class="header-card d1-card">
+          <div class="breadcrumb">Hardened Images <span>/</span> DHI Build</div>
+          <div class="d1-body">
+            <div class="d1-identity">
+              <div class="thumb wrench">🔧</div>
+              <div class="d1-info">
+                <div class="d1-namespace">dhi.io/build</div>
+                <div class="d1-name-row">
+                  <span class="d1-name">DHI Build</span>
+                  <span class="badge-verified">✓</span>
+                </div>
+                <div class="d1-chips">
+                  <span class="chip chip-compliance">CIS</span>
+                  <span class="chip chip-platform">LINUX/AMD64</span>
+                  <span class="chip chip-platform">LINUX/ARM64</span>
+                </div>
+                <div class="d1-desc">Buildkit frontend for building Docker Hardened Images.</div>
+              </div>
+            </div>
+            <div class="d1-actions">
+              <button class="btn-primary">Use this image ▾</button>
+              <button class="btn-secondary">How it works</button>
+            </div>
+          </div>
+          <div class="d1-strip">
+            <div class="d1-stat">
+              <div class="d1-stat-label">Size</div>
+              <div class="d1-stat-value empty">—</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Last pushed</div>
+              <div class="d1-stat-value empty">—</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Pulls</div>
+              <div class="d1-stat-value">1.2M</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Stars</div>
+              <div class="d1-stat-value">847</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Vulnerabilities</div>
+              <div class="d1-stat-value" style="color:var(--color-success)">None found</div>
+            </div>
+            <div class="d1-stat">
+              <div class="d1-stat-label">Health</div>
+              <div class="d1-stat-value"><span class="health health-a">A</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       DIRECTION 2 — INLINE DENSITY
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="direction">
+    <div class="direction-meta">
+      <div class="direction-label">Direction 2</div>
+      <div class="direction-info">
+        <h2>Inline Density</h2>
+        <p>Single flowing identity block. Actions pull into the same row as the name. Metadata adapts per context in a compact inline row — stats only rendered when they exist, never placeholder empty states. The header scales in height naturally with content.</p>
+        <span class="tradeoff">Trade-off: Efficient and adaptive, but the stat line can get long in Image Detail and action placement feels less stable across views.</span>
+      </div>
+    </div>
+
+    <div class="variants">
+
+      <!-- D2 Private Repo -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Private Repo</div>
+        <div class="header-card">
+          <div class="breadcrumb">Repositories <span>/</span> dhi-cert-manager-acmesolver <span>/</span> General</div>
+          <div class="d2-body">
+            <div class="thumb rocket">🚀</div>
+            <div class="d2-identity">
+              <div class="d2-top-row">
+                <div>
+                  <div class="d2-namespace">projectsteam/dhi-cert-manager-acmesolver</div>
+                  <div class="d2-name-row">
+                    <span class="d2-name">cert-manager-acmesolver</span>
+                    <span class="badge-verified">✓</span>
+                    <span class="chip chip-private">Private</span>
+                  </div>
+                </div>
+                <div class="d2-actions">
+                  <button class="btn-ghost">Customize image</button>
+                  <button class="btn-primary">Use this image</button>
+                </div>
+              </div>
+              <div class="d2-chips">
+                <span class="chip chip-platform">LINUX/AMD64</span>
+                <span class="chip chip-platform">LINUX/ARM64</span>
+              </div>
+              <div class="d2-meta-row">
+                <div class="d2-meta-item"><span class="d2-meta-label">Size</span> 1.4 GB</div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Pushed</span> 20 hours ago</div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Health</span> <span class="health health-b" style="width:20px;height:20px;font-size:10px;">B</span></div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item">Mirror of <a href="#" style="color:var(--color-primary);font-size:12px;">cert-manager-acmesolver ↗</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D2 Image Detail -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Image Detail</div>
+        <div class="header-card">
+          <div class="breadcrumb">Repositories <span>/</span> dhi-cert-manager-acmesolver <span>/</span> Tags <span>/</span> 1-debian13-dev</div>
+          <div class="d2-body">
+            <div class="thumb rocket">🚀</div>
+            <div class="d2-identity">
+              <div class="d2-top-row">
+                <div>
+                  <div class="d2-namespace">projectsteam/dhi-cert-manager-acmesolver:1-debian13-dev</div>
+                  <div class="d2-name-row">
+                    <span class="d2-name">cert-manager-acmesolver</span>
+                    <span class="badge-verified">✓</span>
+                    <span class="chip chip-platform">MULTI-PLATFORM</span>
+                  </div>
+                </div>
+                <div class="d2-actions">
+                  <button class="btn-ghost">Customize image</button>
+                  <button class="btn-icon">⋮</button>
+                </div>
+              </div>
+              <div class="d2-chips">
+                <span style="font-size:11px;color:var(--color-gray-500);">Also known as</span>
+                <span class="chip chip-version">1-DEV</span>
+                <span class="chip chip-version">1.19-DEBIAN13-DEV</span>
+                <span class="chip chip-version">1.19-DEV</span>
+              </div>
+              <div class="d2-meta-row">
+                <div class="d2-meta-item"><span class="d2-meta-label">Size</span> 33.5 MB</div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Pushed</span> 20 hours ago</div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Type</span> Image</div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Vulns</span> <span style="color:var(--color-success);font-weight:600;">None</span></div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Health</span> <span class="health health-a" style="width:20px;height:20px;font-size:10px;">A</span></div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Digest</span> <span class="digest">sha256:c036a2e2…</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D2 Public Repo -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Public Repo</div>
+        <div class="header-card">
+          <div class="breadcrumb">Hardened Images <span>/</span> DHI Build</div>
+          <div class="d2-body">
+            <div class="thumb wrench">🔧</div>
+            <div class="d2-identity">
+              <div class="d2-top-row">
+                <div>
+                  <div class="d2-namespace">dhi.io/build</div>
+                  <div class="d2-name-row">
+                    <span class="d2-name">DHI Build</span>
+                    <span class="badge-verified">✓</span>
+                  </div>
+                </div>
+                <div class="d2-actions">
+                  <button class="btn-secondary">How it works</button>
+                  <button class="btn-primary">Use this image ▾</button>
+                </div>
+              </div>
+              <div class="d2-chips">
+                <span class="chip chip-compliance">CIS</span>
+                <span class="chip chip-platform">LINUX/AMD64</span>
+                <span class="chip chip-platform">LINUX/ARM64</span>
+              </div>
+              <div class="d2-desc">Buildkit frontend for building Docker Hardened Images.</div>
+              <div class="d2-meta-row">
+                <div class="d2-meta-item"><span class="d2-meta-label">Pulls</span> 1.2M</div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Stars</span> 847</div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Vulns</span> <span style="color:var(--color-success);font-weight:600;">None</span></div>
+                <span class="dot">·</span>
+                <div class="d2-meta-item"><span class="d2-meta-label">Health</span> <span class="health health-a" style="width:20px;height:20px;font-size:10px;">A</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════════
+       DIRECTION 3 — EDITORIAL
+  ═══════════════════════════════════════════════════════════ -->
+  <div class="direction">
+    <div class="direction-meta">
+      <div class="direction-label">Direction 3</div>
+      <div class="direction-info">
+        <h2>Editorial</h2>
+        <p>Description is elevated alongside the name — both are first-class. Actions are always top-right, consistent across all contexts. Chips are unified into one system. All metadata lives in a single quiet footer row. The header reads as a page header rather than a data card.</p>
+        <span class="tradeoff">Trade-off: Clean and scannable, best for browsing. Sacrifices technical density — power users may want digest and OS/arch more prominent.</span>
+      </div>
+    </div>
+
+    <div class="variants">
+
+      <!-- D3 Private Repo -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Private Repo</div>
+        <div class="header-card d3-card">
+          <div class="breadcrumb">Repositories <span>/</span> dhi-cert-manager-acmesolver <span>/</span> General</div>
+          <div class="d3-body">
+            <div class="d3-top">
+              <div class="d3-identity">
+                <div class="d3-thumb rocket">🚀</div>
+                <div class="d3-info">
+                  <div class="d3-name-row">
+                    <span class="d3-name">cert-manager-acmesolver</span>
+                    <span class="badge-verified">✓</span>
+                    <span class="chip chip-private">Private</span>
+                  </div>
+                  <div class="d3-namespace">projectsteam/dhi-cert-manager-acmesolver</div>
+                  <div class="d3-desc">Cert-manager ACME solver for automated TLS certificate management in Kubernetes environments.</div>
+                  <div class="d3-chips">
+                    <span class="chip chip-platform">LINUX/AMD64</span>
+                    <span class="chip chip-platform">LINUX/ARM64</span>
+                  </div>
+                </div>
+              </div>
+              <div class="d3-actions">
+                <button class="btn-ghost">Customize image</button>
+                <button class="btn-primary">Use this image</button>
+              </div>
+            </div>
+            <div class="d3-footer">
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Size</span>
+                <span class="d3-foot-value">1.4 GB</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Pushed</span>
+                <span class="d3-foot-value">20 hours ago</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Health</span>
+                <span class="health health-b" style="width:22px;height:22px;font-size:10px;">B</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Mirror of</span>
+                <a href="#" style="color:var(--color-primary);font-size:12px;font-weight:600;">cert-manager-acmesolver ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D3 Image Detail -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Image Detail</div>
+        <div class="header-card d3-card">
+          <div class="breadcrumb">Repositories <span>/</span> dhi-cert-manager-acmesolver <span>/</span> Tags <span>/</span> 1-debian13-dev</div>
+          <div class="d3-body">
+            <div class="d3-top">
+              <div class="d3-identity">
+                <div class="d3-thumb rocket">🚀</div>
+                <div class="d3-info">
+                  <div class="d3-name-row">
+                    <span class="d3-name">cert-manager-acmesolver</span>
+                    <span class="badge-verified">✓</span>
+                    <span class="chip chip-platform">MULTI-PLATFORM</span>
+                  </div>
+                  <div class="d3-namespace">projectsteam/dhi-cert-manager-acmesolver:1-debian13-dev</div>
+                  <div class="d3-desc">cert-manager acmesolver 1.19.x (dev) — automated certificate management for ACME protocol endpoints.</div>
+                  <div class="d3-chips">
+                    <span style="font-size:11px;color:var(--color-gray-500);">Also known as</span>
+                    <span class="chip chip-version">1-DEV</span>
+                    <span class="chip chip-version">1.19-DEBIAN13-DEV</span>
+                    <span class="chip chip-version">1.19-DEV</span>
+                    <span class="chip chip-version">1.19.4-DEV</span>
+                  </div>
+                </div>
+              </div>
+              <div class="d3-actions">
+                <button class="btn-ghost">Customize image</button>
+                <button class="btn-icon">⋮</button>
+              </div>
+            </div>
+            <div class="d3-footer">
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Size</span>
+                <span class="d3-foot-value">33.5 MB</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Pushed</span>
+                <span class="d3-foot-value">20 hours ago</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Vulns</span>
+                <span class="d3-foot-value" style="color:var(--color-success);">None found</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Health</span>
+                <span class="health health-a" style="width:22px;height:22px;font-size:10px;">A</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Digest</span>
+                <span class="digest">sha256:c036a2e2…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- D3 Public Repo -->
+      <div class="variant-wrap">
+        <div class="variant-tag">Public Repo</div>
+        <div class="header-card d3-card">
+          <div class="breadcrumb">Hardened Images <span>/</span> DHI Build</div>
+          <div class="d3-body">
+            <div class="d3-top">
+              <div class="d3-identity">
+                <div class="d3-thumb wrench">🔧</div>
+                <div class="d3-info">
+                  <div class="d3-name-row">
+                    <span class="d3-name">DHI Build</span>
+                    <span class="badge-verified">✓</span>
+                  </div>
+                  <div class="d3-namespace">dhi.io/build</div>
+                  <div class="d3-desc">Buildkit frontend for building Docker Hardened Images with security baselines baked in.</div>
+                  <div class="d3-chips">
+                    <span class="chip chip-compliance">CIS</span>
+                    <span class="chip chip-platform">LINUX/AMD64</span>
+                    <span class="chip chip-platform">LINUX/ARM64</span>
+                  </div>
+                </div>
+              </div>
+              <div class="d3-actions">
+                <button class="btn-secondary">How it works</button>
+                <button class="btn-primary">Use this image ▾</button>
+              </div>
+            </div>
+            <div class="d3-footer">
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Pulls</span>
+                <span class="d3-foot-value">1.2M</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Stars</span>
+                <span class="d3-foot-value">847</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Vulns</span>
+                <span class="d3-foot-value" style="color:var(--color-success);">None found</span>
+              </div>
+              <div class="d3-foot-item">
+                <span class="d3-foot-label">Health</span>
+                <span class="health health-a" style="width:22px;height:22px;font-size:10px;">A</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</body>
+</html>
