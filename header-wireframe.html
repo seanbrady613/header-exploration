@@ -222,6 +222,138 @@
     .accent-swatch-green { background: var(--color-success); }
 
     /* ─────────────────────────────────────────
+       ZONE MAP ANATOMY SECTION
+    ───────────────────────────────────────── */
+    .zone-map-wrap {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: var(--spacing-3xl);
+      align-items: center;
+      margin-bottom: var(--spacing-2xl);
+      padding: var(--spacing-2xl);
+      background: var(--color-white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: var(--border-radius-lg);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .zone-map-card {
+      background: var(--color-white);
+      border: 1.5px solid rgba(0,0,0,0.12);
+      border-radius: var(--border-radius-md);
+      overflow: hidden;
+    }
+    /* Z1 — green */
+    .zm-z1 {
+      background: #B8EDBA;
+      padding: var(--spacing-md) var(--spacing-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px solid rgba(0,0,0,0.08);
+    }
+    .zm-z1-left { display: flex; align-items: center; gap: var(--spacing-md); }
+    .zm-avatar {
+      width: 44px; height: 44px;
+      border-radius: var(--border-radius-md);
+      background: rgba(0,0,0,0.14);
+      flex-shrink: 0;
+    }
+    .zm-text { display: flex; flex-direction: column; gap: 6px; }
+    .zm-bar { border-radius: 4px; background: rgba(0,0,0,0.22); }
+    .zm-bar-title { height: 11px; width: 180px; }
+    .zm-bar-sub   { height: 8px;  width: 240px; background: rgba(0,0,0,0.12); border-radius: 4px; }
+    .zm-bar-desc  { height: 7px;  width: 320px; background: rgba(0,0,0,0.09); border-radius: 4px; }
+    .zm-chips-row { display: flex; gap: 6px; align-self: flex-start; }
+    .zm-chip {
+      height: 22px; width: 54px;
+      border-radius: 100px;
+      background: #FAC9A0; /* peach — At-a-glance */
+      border: 1.5px solid rgba(0,0,0,0.16);
+    }
+    /* Z3 + Z4 row */
+    .zm-lower {
+      display: grid;
+      grid-template-columns: 1fr 160px;
+    }
+    /* Z3 — lavender */
+    .zm-z3 {
+      padding: var(--spacing-md) var(--spacing-xl);
+      background: #C9BFF8;
+      display: flex;
+      gap: var(--spacing-xl);
+      border-right: 1.5px solid rgba(0,0,0,0.08);
+    }
+    .zm-field { display: flex; flex-direction: column; gap: 5px; }
+    .zm-field-label { height: 7px; width: 48px; border-radius: 3px; background: rgba(0,0,0,0.2); }
+    .zm-field-value { height: 10px; width: 90px; border-radius: 3px; background: rgba(0,0,0,0.28); }
+    /* Z4 — blue */
+    .zm-z4 {
+      padding: var(--spacing-md) var(--spacing-md);
+      background: #A6D4F8;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .zm-btn-solid {
+      height: 30px; border-radius: var(--border-radius-sm);
+      background: rgba(0,0,0,0.28); width: 100%;
+    }
+    .zm-btn-ghost {
+      height: 30px; border-radius: var(--border-radius-sm);
+      background: transparent; border: 1.5px solid rgba(0,0,0,0.22); width: 100%;
+    }
+    /* Tab bar */
+    .zm-tabs {
+      display: flex; gap: var(--spacing-lg);
+      padding: 0 var(--spacing-xl);
+      height: 38px; align-items: center;
+      border-top: 1.5px solid rgba(0,0,0,0.08);
+      background: var(--color-white);
+    }
+    .zm-tab { height: 7px; width: 44px; border-radius: 3px; background: rgba(0,0,0,0.1); }
+    .zm-tab-active { background: rgba(37,96,255,0.4); width: 56px; }
+
+    /* Zone labels inside the map */
+    .zm-label {
+      font-size: 9px;
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(0,0,0,0.38);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    /* Legend list (right side) */
+    .zm-legend {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl);
+    }
+    .zm-legend-item { display: flex; gap: var(--spacing-md); align-items: flex-start; }
+    .zm-legend-swatch {
+      width: 16px; height: 16px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .zm-swatch-green   { background: #B8EDBA; }
+    .zm-swatch-peach   { background: #FAC9A0; }
+    .zm-swatch-lavender{ background: #C9BFF8; }
+    .zm-swatch-blue    { background: #A6D4F8; }
+    .zm-legend-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: #17191E;
+      margin-bottom: 3px;
+      letter-spacing: -0.01em;
+    }
+    .zm-legend-desc {
+      font-size: var(--font-size-sm);
+      color: #677285;
+      line-height: var(--line-height-normal);
+    }
+
+    /* ─────────────────────────────────────────
        VIEW STACK
     ───────────────────────────────────────── */
     .view-stack {
@@ -834,6 +966,82 @@
   <div class="accent-legend">
     <span class="accent-item"><span class="accent-swatch accent-swatch-amber"></span>Amber left border = Private</span>
     <span class="accent-item"><span class="accent-swatch accent-swatch-green"></span>Green left border = Public</span>
+  </div>
+
+  <!-- ZONE ANATOMY MAP -->
+  <div class="zone-map-wrap">
+    <div class="zone-map-card">
+
+      <!-- Z1 — Identity + At-a-glance chips -->
+      <div class="zm-z1">
+        <div class="zm-z1-left">
+          <div class="zm-avatar"></div>
+          <div class="zm-text">
+            <div class="zm-bar zm-bar-title"></div>
+            <div class="zm-bar zm-bar-sub"></div>
+            <div class="zm-bar zm-bar-desc"></div>
+          </div>
+        </div>
+        <div class="zm-chips-row">
+          <div class="zm-chip"></div>
+          <div class="zm-chip"></div>
+          <div class="zm-chip"></div>
+        </div>
+      </div>
+
+      <!-- Z3 + Z4 -->
+      <div class="zm-lower">
+        <div class="zm-z3">
+          <div class="zm-field"><div class="zm-field-label"></div><div class="zm-field-value"></div></div>
+          <div class="zm-field"><div class="zm-field-label"></div><div class="zm-field-value"></div></div>
+          <div class="zm-field"><div class="zm-field-label"></div><div class="zm-field-value"></div></div>
+        </div>
+        <div class="zm-z4">
+          <div class="zm-btn-solid"></div>
+          <div class="zm-btn-ghost"></div>
+        </div>
+      </div>
+
+      <!-- Tab bar -->
+      <div class="zm-tabs">
+        <div class="zm-tab zm-tab-active"></div>
+        <div class="zm-tab"></div>
+        <div class="zm-tab"></div>
+        <div class="zm-tab"></div>
+      </div>
+    </div>
+
+    <!-- Legend -->
+    <div class="zm-legend">
+      <div class="zm-legend-item">
+        <div class="zm-legend-swatch zm-swatch-green"></div>
+        <div>
+          <div class="zm-legend-title">Identity</div>
+          <div class="zm-legend-desc">Consistent across all views. Avatar, name, and trust signals orient the user immediately.</div>
+        </div>
+      </div>
+      <div class="zm-legend-item">
+        <div class="zm-legend-swatch zm-swatch-peach"></div>
+        <div>
+          <div class="zm-legend-title">At-a-glance</div>
+          <div class="zm-legend-desc">Up to 4 chips showing health and activity — icons only for fast scanning.</div>
+        </div>
+      </div>
+      <div class="zm-legend-item">
+        <div class="zm-legend-swatch zm-swatch-lavender"></div>
+        <div>
+          <div class="zm-legend-title">Adaptive metadata</div>
+          <div class="zm-legend-desc">Labeled fields that change per view — only what's relevant to this content type.</div>
+        </div>
+      </div>
+      <div class="zm-legend-item">
+        <div class="zm-legend-swatch zm-swatch-blue"></div>
+        <div>
+          <div class="zm-legend-title">Contextual actions</div>
+          <div class="zm-legend-desc">One primary CTA plus secondary slot. The action adapts to what each view needs.</div>
+        </div>
+      </div>
+    </div>
   </div>
 
   <div class="view-stack">
