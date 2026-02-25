@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Header System Wireframe — Four-Zone Structure</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <style>
+    /* ─────────────────────────────────────────
+       RESET + BASE
+    ───────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-family-sans);
+      background: var(--color-gray-100);
+      color: var(--color-gray-900);
+      padding: var(--spacing-2xl) var(--spacing-3xl);
+    }
+
+    /* ─────────────────────────────────────────
+       PAGE HEADER
+    ───────────────────────────────────────── */
+    .page-title {
+      margin-bottom: var(--spacing-2xl);
+    }
+    .page-title h1 {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-gray-900);
+      letter-spacing: -0.02em;
+      margin-bottom: var(--spacing-xs);
+    }
+    .page-title p {
+      font-size: var(--font-size-sm);
+      color: var(--color-gray-500);
+    }
+
+    /* ─────────────────────────────────────────
+       ZONE LEGEND
+    ───────────────────────────────────────── */
+    .zone-legend {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-lg);
+      margin-bottom: var(--spacing-2xl);
+      padding: var(--spacing-md) var(--spacing-lg);
+      background: var(--color-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+    .legend-label {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-gray-500);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .legend-items {
+      display: flex;
+      gap: var(--spacing-lg);
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-600);
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .swatch-amber { background: var(--color-warning); }
+    .swatch-green { background: var(--color-success); }
+    .swatch-annotation { background: var(--color-gray-300); }
+
+    /* ─────────────────────────────────────────
+       VIEW STACK
+    ───────────────────────────────────────── */
+    .view-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-xl);
+    }
+
+    .view-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      align-items: start;
+      gap: var(--spacing-lg);
+    }
+
+    .view-label {
+      font-size: 11px;
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--color-gray-400);
+      text-align: right;
+      padding-top: var(--spacing-lg);
+      line-height: 1.7;
+    }
+
+    /* ─────────────────────────────────────────
+       HEADER FRAME
+    ───────────────────────────────────────── */
+    .header-frame {
+      background: var(--color-white);
+      border: 1px solid var(--border-color);
+      border-radius: var(--border-radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Left accent — private = amber, public = green */
+    .view-private {
+      border-left: var(--border-width-thick) solid var(--color-warning);
+    }
+    .view-public {
+      border-left: var(--border-width-thick) solid var(--color-success);
+    }
+
+    /* ─────────────────────────────────────────
+       ZONE BASE
+    ───────────────────────────────────────── */
+    .zone {
+      padding: var(--spacing-lg) var(--spacing-xl);
+      position: relative;
+      border-top: 1px solid var(--color-gray-200);
+    }
+    .zone:first-child { border-top: none; }
+
+    /* Zone annotation — top-right, wireframe annotation only */
+    .zone-annotation {
+      position: absolute;
+      top: var(--spacing-sm);
+      right: var(--spacing-md);
+      font-size: 10px;       /* MISSING TOKEN: --font-size-2xs */
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-gray-300);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* ─────────────────────────────────────────
+       ZONE 1 — IDENTITY
+    ───────────────────────────────────────── */
+    .z1-inner {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--spacing-md);
+    }
+
+    /* Avatar — fixed square with rounded corners */
+    .avatar {
+      width: 56px;             /* MISSING TOKEN: --size-avatar-md */
+      height: 56px;            /* MISSING TOKEN: --size-avatar-md */
+      border-radius: var(--border-radius-md);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: var(--font-weight-bold);
+      font-size: var(--font-size-lg);
+      color: var(--color-white);
+    }
+    .avatar-dark { background: var(--color-gray-800); }
+    .avatar-mid  { background: var(--color-gray-600); }
+
+    .z1-content { flex: 1; min-width: 0; }
+
+    .z1-name-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+      margin-bottom: var(--spacing-xs);
+    }
+
+    /* Largest type on page */
+    .repo-name {
+      font-size: var(--font-size-xl);  /* 24px — closest to target 22px */
+      font-weight: var(--font-weight-bold);
+      color: var(--color-gray-900);
+      letter-spacing: -0.025em;
+      line-height: 1;
+    }
+
+    .z1-namespace {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-400);
+      margin-bottom: var(--spacing-xs);
+    }
+
+    /* Single-line description, truncated */
+    .z1-desc {
+      font-size: var(--font-size-sm);
+      color: var(--color-gray-600);
+      line-height: var(--line-height-normal);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 560px;
+    }
+
+    /* ── Badges ── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      height: 20px;
+      padding: 0 var(--spacing-sm);
+      border-radius: var(--border-radius-sm);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-private {
+      background: var(--color-gray-100);
+      color: var(--color-gray-600);
+      border: 1px solid var(--color-gray-300);
+    }
+    .badge-public {
+      background: var(--color-success-bg);
+      color: var(--color-success-dark);
+      border: 1px solid #BBF7D0; /* MISSING TOKEN: --color-success-border */
+    }
+    .badge-verified {
+      background: #EFF6FF;      /* MISSING TOKEN: --color-trust-bg */
+      color: #1D4ED8;           /* MISSING TOKEN: --color-trust-text */
+      border: 1px solid #BFDBFE;/* MISSING TOKEN: --color-trust-border */
+    }
+
+    /* ─────────────────────────────────────────
+       ZONE 2 — AT-A-GLANCE CHIPS
+    ───────────────────────────────────────── */
+    .chips-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+      flex-wrap: wrap;
+    }
+
+    /* All chips: identical shape, only icon+value differ */
+    .ag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;             /* MISSING TOKEN: --chip-height */
+      padding: 0 var(--spacing-md);
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--border-radius-md);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-gray-700);
+      white-space: nowrap;
+    }
+    .ag-chip svg { flex-shrink: 0; color: var(--color-gray-400); }
+
+    /* Chip semantic variants */
+    .ag-chip-ok {
+      background: var(--color-success-bg);
+      border-color: #BBF7D0;    /* MISSING TOKEN: --color-success-border */
+      color: var(--color-success-dark);
+    }
+    .ag-chip-ok svg { color: var(--color-success-dark); }
+
+    .ag-chip-warn {
+      background: var(--color-warning-bg);
+      border-color: #FED7AA;    /* MISSING TOKEN: --color-warning-border */
+      color: var(--color-warning-dark);
+    }
+    .ag-chip-warn svg { color: var(--color-warning-dark); }
+
+    .ag-chip-platform {
+      background: #EFF6FF;      /* MISSING TOKEN: --color-platform-bg */
+      border-color: #BFDBFE;    /* MISSING TOKEN: --color-platform-border */
+      color: #1D4ED8;           /* MISSING TOKEN: --color-platform-text */
+      font-size: var(--font-size-xs);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .ag-chip-platform svg { color: #1D4ED8; }
+
+    /* ─────────────────────────────────────────
+       ZONE 3 + 4 TWO-COLUMN ROW
+    ───────────────────────────────────────── */
+    .zone-3-4 {
+      display: grid;
+      grid-template-columns: 1fr 224px;
+      border-top: 1px solid var(--color-gray-200);
+    }
+
+    /* ─────────────────────────────────────────
+       ZONE 3 — ADAPTIVE METADATA
+    ───────────────────────────────────────── */
+    .zone-3 {
+      padding: var(--spacing-lg) var(--spacing-xl);
+      border-right: 1px solid var(--color-gray-200);
+      position: relative;
+    }
+
+    .field-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 128px 1fr;
+      align-items: start;
+      gap: var(--spacing-md);
+      padding: 7px 0;
+    }
+    .field-row + .field-row {
+      border-top: 1px solid var(--color-gray-100);
+    }
+
+    .field-label {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--color-gray-400);
+      padding-top: 2px;
+      white-space: nowrap;
+    }
+
+    .field-value {
+      font-size: var(--font-size-sm);
+      color: var(--color-gray-700);
+      line-height: var(--line-height-normal);
+    }
+    .field-value a {
+      color: var(--color-primary);
+      text-decoration: none;
+    }
+    .field-value a:hover { text-decoration: underline; }
+
+    /* Empty / editable state */
+    .field-empty {
+      font-size: var(--font-size-sm);
+      color: var(--color-gray-300);
+      font-style: italic;
+    }
+
+    /* Digest row */
+    .digest-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+    .digest-value {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-600);
+      background: var(--color-gray-100);
+      padding: 2px var(--spacing-xs);
+      border-radius: var(--border-radius-sm);
+    }
+    .copy-inline {
+      height: 22px;
+      padding: 0 var(--spacing-sm);
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-300);
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-gray-500);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background var(--transition-fast), color var(--transition-fast);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .copy-inline:hover {
+      background: var(--color-gray-100);
+      color: var(--color-gray-800);
+      border-color: var(--color-gray-400);
+    }
+
+    /* Tag alias chips (Zone 3 — Image/Tag view) */
+    .alias-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-xs);
+    }
+    .alias-chip {
+      font-family: var(--font-family-mono);
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-600);
+      background: var(--color-gray-100);
+      border: 1px solid var(--color-gray-200);
+      padding: 2px var(--spacing-xs);
+      border-radius: var(--border-radius-sm);
+    }
+
+    /* OS / Arch select */
+    .arch-select {
+      height: 28px;
+      padding: 0 24px 0 var(--spacing-sm);
+      border: 1px solid var(--color-gray-300);
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-gray-700);
+      background: var(--color-white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236B6B6B' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 7px center;
+      appearance: none;
+      cursor: pointer;
+      transition: border-color var(--transition-fast);
+    }
+    .arch-select:hover { border-color: var(--color-gray-500); }
+    .arch-select:focus { outline: none; border-color: var(--color-primary); }
+
+    /* Health score badge */
+    .health-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: var(--border-radius-sm);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      flex-shrink: 0;
+    }
+    .health-a {
+      background: var(--color-success);
+      color: var(--color-white);
+    }
+    .health-value-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+    }
+    .health-desc {
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-500);
+    }
+
+    /* Topic tags (Public repo Zone 3) */
+    .topic-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--spacing-xs);
+    }
+    .topic-tag {
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-600);
+      background: var(--color-gray-100);
+      border: 1px solid var(--color-gray-200);
+      padding: 2px var(--spacing-sm);
+      border-radius: var(--border-radius-full);
+    }
+
+    /* ─────────────────────────────────────────
+       ZONE 4 — ACTIONS
+    ───────────────────────────────────────── */
+    .zone-4 {
+      padding: var(--spacing-lg) var(--spacing-xl);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-sm);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 36px;
+      padding: 0 var(--spacing-md);
+      background: var(--color-primary);
+      color: var(--color-white);
+      border: none;
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-xs);
+      white-space: nowrap;
+      transition: background var(--transition-fast);
+      letter-spacing: -0.01em;
+    }
+    .btn-primary:hover { background: var(--color-primary-dark); }
+
+    .btn-ghost {
+      width: 100%;
+      height: 36px;
+      padding: 0 var(--spacing-md);
+      background: var(--color-white);
+      color: var(--color-gray-700);
+      border: 1px solid var(--color-gray-300);
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-semibold);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--spacing-xs);
+      white-space: nowrap;
+      transition: background var(--transition-fast), border-color var(--transition-fast);
+      letter-spacing: -0.01em;
+    }
+    .btn-ghost:hover {
+      background: var(--color-gray-100);
+      border-color: var(--color-gray-400);
+    }
+
+    /* Overflow row */
+    .overflow-row {
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-xs);
+      padding-top: var(--spacing-xs);
+      border-top: 1px solid var(--color-gray-100);
+    }
+    .btn-overflow {
+      height: 28px;
+      padding: 0 var(--spacing-sm);
+      background: none;
+      color: var(--color-gray-400);
+      border: 1px solid var(--color-gray-200);
+      border-radius: var(--border-radius-sm);
+      font-family: var(--font-family-sans);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.08em;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+    .btn-overflow:hover {
+      background: var(--color-gray-100);
+      color: var(--color-gray-700);
+      border-color: var(--color-gray-300);
+    }
+    .overflow-hint {
+      font-size: var(--font-size-xs);
+      color: var(--color-gray-300);
+    }
+
+    /* ─────────────────────────────────────────
+       TAB BAR
+    ───────────────────────────────────────── */
+    .tab-bar {
+      display: flex;
+      align-items: flex-end;
+      border-top: 1px solid var(--color-gray-200);
+      padding: 0 var(--spacing-xl);
+    }
+    .tab {
+      padding: var(--spacing-sm) var(--spacing-md);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-gray-500);
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      cursor: pointer;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-block;
+      transition: color var(--transition-fast);
+    }
+    .tab:hover { color: var(--color-gray-800); }
+    .tab.active {
+      color: var(--color-gray-900);
+      font-weight: var(--font-weight-semibold);
+      border-bottom-color: var(--color-primary);
+    }
+
+    /* ─────────────────────────────────────────
+       MISSING TOKENS SUMMARY (dev reference)
+       --size-avatar-md: 56px
+       --font-size-2xs: 10px
+       --chip-height: 32px
+       --color-success-border: #BBF7D0
+       --color-warning-border: #FED7AA
+       --color-trust-bg: #EFF6FF
+       --color-trust-text: #1D4ED8
+       --color-trust-border: #BFDBFE
+       --color-platform-bg: #EFF6FF
+       --color-platform-border: #BFDBFE
+       --color-platform-text: #1D4ED8
+    ───────────────────────────────────────── */
+  </style>
+</head>
+<body>
+
+  <div class="page-title">
+    <h1>Header System Wireframe — Four-Zone Structure</h1>
+    <p>All three views share the identical four-zone skeleton. Only zone content changes per view.</p>
+  </div>
+
+  <div class="zone-legend">
+    <span class="legend-label">Legend</span>
+    <div class="legend-items">
+      <span class="legend-item"><span class="legend-swatch swatch-amber"></span>Amber border = Private view</span>
+      <span class="legend-item"><span class="legend-swatch swatch-green"></span>Green border = Public view</span>
+      <span class="legend-item"><span class="legend-swatch swatch-annotation"></span>Z1–Z4 = Zone annotation (wireframe only)</span>
+    </div>
+  </div>
+
+  <div class="view-stack">
+
+    <!-- ═══════════════════════════════════════════
+         VIEW 1 — PRIVATE REPOSITORY
+    ════════════════════════════════════════════ -->
+    <div class="view-row">
+      <div class="view-label">Private<br>Repository</div>
+      <div class="header-frame view-private">
+
+        <!-- ZONE 1 — IDENTITY -->
+        <div class="zone">
+          <span class="zone-annotation">Z1 · IDENTITY</span>
+          <div class="z1-inner">
+            <div class="avatar avatar-dark">A</div>
+            <div class="z1-content">
+              <div class="z1-name-row">
+                <span class="repo-name">dhi-cert-manager-acmesolver</span>
+                <span class="badge badge-private">
+                  <svg width="9" height="11" viewBox="0 0 9 11" fill="none">
+                    <rect x="1" y="4.5" width="7" height="5.5" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M3 4.5V3C3 2.17 3.67 1.5 4.5 1.5S6 2.17 6 3v1.5" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                  Private
+                </span>
+              </div>
+              <div class="z1-namespace">projectsteam / dhi-cert-manager-acmesolver</div>
+              <div class="z1-desc">Kubernetes certificate manager — ACME solver component for automated TLS provisioning</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 2 — AT-A-GLANCE -->
+        <div class="zone">
+          <span class="zone-annotation">Z2 · AT A GLANCE</span>
+          <div class="chips-row">
+            <div class="ag-chip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M7 3.5V7L9 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              20h ago
+            </div>
+            <div class="ag-chip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <ellipse cx="7" cy="4" rx="4.5" ry="1.5" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M2.5 4v2.5c0 .83 2 1.5 4.5 1.5s4.5-.67 4.5-1.5V4" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M2.5 6.5V9c0 .83 2 1.5 4.5 1.5S11.5 9.83 11.5 9V6.5" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+              1.4 GB
+            </div>
+            <div class="ag-chip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M1.5 1.5h4.5l6.5 6.5a1 1 0 0 1 0 1.41L9.41 12.5a1 1 0 0 1-1.41 0L1.5 6V1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <circle cx="4.5" cy="4.5" r="1" fill="currentColor"/>
+              </svg>
+              24 tags
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 3 + ZONE 4 -->
+        <div class="zone-3-4">
+
+          <div class="zone-3">
+            <span class="zone-annotation">Z3 · METADATA</span>
+            <div class="field-list">
+              <div class="field-row">
+                <span class="field-label">Mirror of</span>
+                <div class="field-value">
+                  <a href="#">cert-manager/cert-manager-acmesolver ↗</a>
+                </div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Description</span>
+                <div class="field-value field-empty">No description added</div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Category</span>
+                <div class="field-value field-empty">No category set</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-4">
+            <span class="zone-annotation">Z4 · ACTIONS</span>
+            <button class="btn-primary">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M2 7h10M8.5 3.5L12 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              Settings
+            </button>
+            <div class="overflow-row">
+              <button class="btn-overflow">···</button>
+              <span class="overflow-hint">Edit · Delete · Webhooks</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB BAR -->
+        <div class="tab-bar">
+          <a class="tab active" href="#">General</a>
+          <a class="tab" href="#">Tags</a>
+          <a class="tab" href="#">Builds</a>
+          <a class="tab" href="#">Webhooks</a>
+          <a class="tab" href="#">Settings</a>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════
+         VIEW 2 — PRIVATE IMAGE / TAG
+    ════════════════════════════════════════════ -->
+    <div class="view-row">
+      <div class="view-label">Private<br>Image / Tag</div>
+      <div class="header-frame view-private">
+
+        <!-- ZONE 1 — IDENTITY -->
+        <div class="zone">
+          <span class="zone-annotation">Z1 · IDENTITY</span>
+          <div class="z1-inner">
+            <div class="avatar avatar-dark">A</div>
+            <div class="z1-content">
+              <div class="z1-name-row">
+                <span class="repo-name">dhi-cert-manager-acmesolver</span>
+                <span class="badge badge-private">
+                  <svg width="9" height="11" viewBox="0 0 9 11" fill="none">
+                    <rect x="1" y="4.5" width="7" height="5.5" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M3 4.5V3C3 2.17 3.67 1.5 4.5 1.5S6 2.17 6 3v1.5" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                  Private
+                </span>
+              </div>
+              <div class="z1-namespace">projectsteam / dhi-cert-manager-acmesolver : <strong style="color:var(--color-gray-600)">1-debian13-dev</strong></div>
+              <div class="z1-desc">cert-manager acmesolver 1.19.x — dev build on Debian 13 base image</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 2 — AT-A-GLANCE -->
+        <div class="zone">
+          <span class="zone-annotation">Z2 · AT A GLANCE</span>
+          <div class="chips-row">
+            <div class="ag-chip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M7 3.5V7L9 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              20h ago
+            </div>
+            <div class="ag-chip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <ellipse cx="7" cy="4" rx="4.5" ry="1.5" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M2.5 4v2.5c0 .83 2 1.5 4.5 1.5s4.5-.67 4.5-1.5V4" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M2.5 6.5V9c0 .83 2 1.5 4.5 1.5S11.5 9.83 11.5 9V6.5" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+              284 MB
+            </div>
+            <div class="ag-chip ag-chip-platform">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.5L12.5 4.5 7 7.5 1.5 4.5 7 1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M1.5 7.5L7 10.5l5.5-3" stroke="currentColor" stroke-width="1.3"/>
+              </svg>
+              MULTI-PLATFORM
+            </div>
+            <div class="ag-chip ag-chip-ok">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.5L12 3.5v4c0 2.5-2 4.5-5 5.5C4 11.5 2 9.5 2 7V3.5L7 1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M5 7l1.5 1.5L9.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              No vulns
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 3 + ZONE 4 -->
+        <div class="zone-3-4">
+
+          <div class="zone-3">
+            <span class="zone-annotation">Z3 · METADATA</span>
+            <div class="field-list">
+              <div class="field-row">
+                <span class="field-label">Aliases</span>
+                <div class="field-value">
+                  <div class="alias-chips">
+                    <span class="alias-chip">1-dev</span>
+                    <span class="alias-chip">1.19-debian13-dev</span>
+                    <span class="alias-chip">1.19-dev</span>
+                    <span class="alias-chip">1.19.4-dev</span>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">OS / Arch</span>
+                <div class="field-value">
+                  <select class="arch-select">
+                    <option>linux / amd64</option>
+                    <option>linux / arm64</option>
+                    <option>linux / arm/v7</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Index digest</span>
+                <div class="field-value">
+                  <div class="digest-row">
+                    <code class="digest-value">sha256:a1b2c3d4…e5f6</code>
+                    <button class="copy-inline" onclick="copyText(this,'sha256:a1b2c3d4e5f6...')">
+                      <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="3.5" y="3.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 7.5V2.5c0-.55.45-1 1-1h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                      Copy
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Manifest digest</span>
+                <div class="field-value">
+                  <div class="digest-row">
+                    <code class="digest-value">sha256:9f8e7d6c…5b4a</code>
+                    <button class="copy-inline" onclick="copyText(this,'sha256:9f8e7d6c5b4a...')">
+                      <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><rect x="3.5" y="3.5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M1.5 7.5V2.5c0-.55.45-1 1-1h5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+                      Copy
+                    </button>
+                  </div>
+                </div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Health</span>
+                <div class="field-value">
+                  <div class="health-value-row">
+                    <span class="health-badge health-a">A</span>
+                    <span class="health-desc">Excellent — all security checks passed</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-4">
+            <span class="zone-annotation">Z4 · ACTIONS</span>
+            <button class="btn-primary">Customize image</button>
+            <button class="btn-ghost">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+                <rect x="4.5" y="4.5" width="7" height="7" rx="1" stroke="currentColor" stroke-width="1.2"/>
+                <path d="M1.5 8.5V2.5c0-.55.45-1 1-1h6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              Copy pull command
+            </button>
+            <div class="overflow-row">
+              <button class="btn-overflow">···</button>
+              <span class="overflow-hint">Copy digest · Registry</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB BAR -->
+        <div class="tab-bar">
+          <a class="tab active" href="#">Overview</a>
+          <a class="tab" href="#">Tags</a>
+          <a class="tab" href="#">Activity</a>
+        </div>
+
+      </div>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════
+         VIEW 3 — PUBLIC REPOSITORY
+    ════════════════════════════════════════════ -->
+    <div class="view-row">
+      <div class="view-label">Public<br>Repository</div>
+      <div class="header-frame view-public">
+
+        <!-- ZONE 1 — IDENTITY -->
+        <div class="zone">
+          <span class="zone-annotation">Z1 · IDENTITY</span>
+          <div class="z1-inner">
+            <div class="avatar avatar-mid">D</div>
+            <div class="z1-content">
+              <div class="z1-name-row">
+                <span class="repo-name">DHI Build</span>
+                <span class="badge badge-verified">
+                  <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                    <path d="M5 0.5 6.12 3.38H9.25L6.87 5.47l1.19 3.63L5 7.3 2.94 9.1l1.19-3.63L1.75 3.38H4.88z" stroke="currentColor" stroke-width="1" stroke-linejoin="round" fill="currentColor"/>
+                  </svg>
+                  Verified Publisher
+                </span>
+                <span class="badge badge-public">
+                  <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                    <circle cx="6" cy="6" r="5" stroke="currentColor" stroke-width="1.2"/>
+                    <path d="M6 1s-2 2.2-2 5 2 5 2 5M6 1s2 2.2 2 5-2 5-2 5M1 6h10" stroke="currentColor" stroke-width="1.2"/>
+                  </svg>
+                  Public
+                </span>
+              </div>
+              <div class="z1-namespace">dhi.io / build</div>
+              <div class="z1-desc">Buildkit frontend for building Docker Hardened Images with security baselines baked in</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 2 — AT-A-GLANCE -->
+        <div class="zone">
+          <span class="zone-annotation">Z2 · AT A GLANCE</span>
+          <div class="chips-row">
+            <div class="ag-chip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <circle cx="7" cy="7" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M7 3.5V7L9 9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              3d ago
+            </div>
+            <div class="ag-chip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 2v9M3.5 8L7 11.5 10.5 8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              1.2M
+            </div>
+            <div class="ag-chip">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.5l1.5 3.7H12.5L9.4 7.6l1.2 3.7L7 9l-3.6 2.3 1.2-3.7L1.5 5.2H5.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+              </svg>
+              847
+            </div>
+            <div class="ag-chip ag-chip-ok">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path d="M7 1.5L12 3.5v4c0 2.5-2 4.5-5 5.5C4 11.5 2 9.5 2 7V3.5L7 1.5z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M5 7l1.5 1.5L9.5 5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              No vulns
+            </div>
+          </div>
+        </div>
+
+        <!-- ZONE 3 + ZONE 4 -->
+        <div class="zone-3-4">
+
+          <div class="zone-3">
+            <span class="zone-annotation">Z3 · METADATA</span>
+            <div class="field-list">
+              <div class="field-row">
+                <span class="field-label">Description</span>
+                <div class="field-value">Buildkit frontend for building Docker Hardened Images with security baselines baked in. Compatible with all DHI base images and standard Dockerfile workflows.</div>
+              </div>
+              <div class="field-row">
+                <span class="field-label">Topics</span>
+                <div class="field-value">
+                  <div class="topic-tags">
+                    <span class="topic-tag">docker</span>
+                    <span class="topic-tag">security</span>
+                    <span class="topic-tag">containers</span>
+                    <span class="topic-tag">hardened-images</span>
+                    <span class="topic-tag">buildkit</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-4">
+            <span class="zone-annotation">Z4 · ACTIONS</span>
+            <button class="btn-primary">
+              Use this image
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                <path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="btn-ghost">How it works</button>
+            <div class="overflow-row">
+              <button class="btn-overflow">···</button>
+              <span class="overflow-hint">Report · Share</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- TAB BAR -->
+        <div class="tab-bar">
+          <a class="tab active" href="#">Overview</a>
+          <a class="tab" href="#">Tags</a>
+          <a class="tab" href="#">Activity</a>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- end view-stack -->
+
+  <script>
+    function copyText(btn, text) {
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.innerHTML;
+        btn.innerHTML = `<svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M1.5 5.5L4 8 9.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg> Copied`;
+        btn.style.color = 'var(--color-success)';
+        btn.style.borderColor = 'var(--color-success)';
+        setTimeout(() => {
+          btn.innerHTML = orig;
+          btn.style.color = '';
+          btn.style.borderColor = '';
+        }, 2000);
+      });
+    }
+  </script>
+
+</body>
+</html>
