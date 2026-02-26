@@ -310,9 +310,9 @@
 
     <!-- HERO -->
     <div class="hero">
-      <p class="hero-eyebrow">SCS Design Exploration</p>
+      <p class="hero-eyebrow">SCS/HUB Design Exploration</p>
       <h1>Taking a Crack at Fixing the Foundation</h1>
-      <p class="hero-lead">Hub has a consistency problem. Every time a new content type got added, it brought its own card layout and header pattern. No shared system. No rules about what information shows up, where, or why. The result is a catalog where nothing looks the same, trust signals are scattered, and low-value metadata is crowding out the stuff that actually matters.</p>
+      <p class="hero-lead">Hub has a consistency problem. Every time a new content type got added, it brought its own card layout and header pattern. No shared system. No rules about what information shows up, where, or why. The result is a catalog where nothing looks the same, trust signals are scattered, and low-value metadata is crowding out the stuff that actually matters. I started poking at the header side of this on Tuesday using Claude Code. It's rough. Things are wrong and missing. But I'd rather get the conversation going now than wait for something polished. Want to start fixing Hub. This is the first step.</p>
       <p class="hero-lead">When someone lands on a repository page, they're probably trying to figure out what it is, whether to trust it, and how to use it. The UI should make that easy. Right now it doesn't. And it gets harder with every content type we add.</p>
       <p class="hero-lead">We need a zone-based visual system for cards and headers that works across all content types. One system. Consistent structure. Easy to scan, easy to learn, and fast to act on. The goal is to get developers from discovery to pulling as quickly as possible, without having to relearn the interface every time.</p>
     </div>
@@ -378,8 +378,8 @@
             <div class="zt-swatch zt-swatch-green"></div>
             <span class="zt-zone-name">Identity / Shell</span>
           </div>
-          <div class="zt-cell">Type label, logo, name, publisher badge, description — the consistent chrome across all 7 types</div>
-          <div class="zt-cell">Avatar, repo name, namespace, description, and trust signals — same structure for all 4 variants</div>
+          <div class="zt-cell">Type label, logo, name, publisher badge, description — the consistent chrome across all content types</div>
+          <div class="zt-cell">Avatar, repo name, namespace, description, and trust signals — consistent structure across all views</div>
         </div>
         <div class="zone-table-row">
           <div class="zt-zone">
@@ -387,7 +387,7 @@
             <span class="zt-zone-name">At-a-glance</span>
           </div>
           <div class="zt-cell">Left footer stats — last updated, pull count, star count. Count-based, scannable at a glance</div>
-          <div class="zt-cell">Inline chips (top-right of identity zone) — up to 4 icon+value chips for activity and health signals</div>
+          <div class="zt-cell">Inline chips (top-right of identity zone) — icon+value chips for activity and health signals</div>
         </div>
         <div class="zone-table-row">
           <div class="zt-zone">
@@ -395,7 +395,7 @@
             <span class="zt-zone-name">Adaptive metadata</span>
           </div>
           <div class="zt-cell">Right footer — type-specific signals like tools count, ELS support, compliance badges</div>
-          <div class="zt-cell">Labeled field rows — contents differ per view (OS/arch, tag, category, last pushed)</div>
+          <div class="zt-cell">Labeled field rows — contents adapt to the view (OS/arch, tag, category, last pushed)</div>
         </div>
         <div class="zone-table-row">
           <div class="zt-zone">
@@ -403,7 +403,7 @@
             <span class="zt-zone-name">Actions</span>
           </div>
           <div class="zt-cell zt-cell-null">Not present — cards are passive browse items</div>
-          <div class="zt-cell">Primary CTA + secondary slot — adapts per view (pull command, push, customize image, etc.)</div>
+          <div class="zt-cell">Primary CTA + secondary slot — adapts to what the view needs (pull command, push, customize image, etc.)</div>
         </div>
       </div>
     </div>
