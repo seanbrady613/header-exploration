@@ -15,7 +15,10 @@
       font-family: 'Inter', var(--font-family-sans); /* Figma uses Inter */
       background: #F9F9FA; /* Figma: --background/secondary */
       color: #17191E;      /* Figma: text primary */
-      padding: var(--spacing-2xl) var(--spacing-xl);
+      padding: 0;
+    }
+    .content-wrap {
+      padding: var(--spacing-2xl) var(--spacing-xl) var(--spacing-3xl);
     }
 
     /* ─────────────────────────────────────────
@@ -945,6 +948,7 @@
     </div>
   </nav>
 
+  <div class="content-wrap">
   <div class="page-title">
     <h1>Header System Wireframe — Four-Zone Structure</h1>
     <p>All three views share the identical four-zone skeleton. Only zone content changes per view.</p>
@@ -1478,6 +1482,7 @@
     </div>
 
   </div><!-- end view-stack -->
+  </div><!-- end content-wrap -->
 
   <script>
     function copyText(btn, text) {
