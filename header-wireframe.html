@@ -394,23 +394,14 @@
       box-shadow: 0 1px 4px rgba(0,0,0,0.06);
     }
 
-    /* Left accent — private = amber, public = green */
-    .view-private {
-      border-left: 3px solid var(--color-warning);
-    }
-    .view-public {
-      border-left: 3px solid var(--color-success);
-    }
 
     /* ─────────────────────────────────────────
        ZONE BASE
     ───────────────────────────────────────── */
     .zone {
-      padding: var(--spacing-md) var(--spacing-xl);
+      padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-md);
       position: relative;
-      border-top: 1px solid rgba(0,0,0,0.08);
     }
-    .zone:first-child { border-top: none; }
 
     /* Zone annotations removed — see explainer section above the cards */
 
@@ -575,15 +566,13 @@
     .zone-3-4 {
       display: grid;
       grid-template-columns: 1fr 224px;
-      border-top: 1px solid rgba(0,0,0,0.08);
     }
 
     /* ─────────────────────────────────────────
        ZONE 3 — ADAPTIVE METADATA
     ───────────────────────────────────────── */
     .zone-3 {
-      padding: var(--spacing-md) var(--spacing-xl);
-      border-right: 1px solid rgba(0,0,0,0.08);
+      padding: var(--spacing-lg) var(--spacing-xl) var(--spacing-md);
       position: relative;
     }
 
@@ -1030,12 +1019,6 @@
     </div>
   </div>
 
-  <!-- VIEW ACCENT LEGEND -->
-  <div class="accent-legend">
-    <span class="accent-item"><span class="accent-swatch accent-swatch-amber"></span>Amber left border = Private</span>
-    <span class="accent-item"><span class="accent-swatch accent-swatch-green"></span>Green left border = Public</span>
-  </div>
-
   <div class="view-stack">
 
     <!-- ═══════════════════════════════════════════
@@ -1043,7 +1026,7 @@
     ════════════════════════════════════════════ -->
     <div class="view-row">
       <div class="view-label">Private<br>Repository</div>
-      <div class="header-frame view-private">
+      <div class="header-frame">
 
         <!-- ZONE 1 — IDENTITY + AT-A-GLANCE -->
         <div class="zone">
@@ -1140,7 +1123,7 @@
     ════════════════════════════════════════════ -->
     <div class="view-row">
       <div class="view-label">Private<br>Image / Tag</div>
-      <div class="header-frame view-private">
+      <div class="header-frame">
 
         <!-- ZONE 1 — IDENTITY + AT-A-GLANCE -->
         <div class="zone">
@@ -1272,7 +1255,7 @@
     ════════════════════════════════════════════ -->
     <div class="view-row">
       <div class="view-label">Public<br>Repository</div>
-      <div class="header-frame view-public">
+      <div class="header-frame">
 
         <!-- ZONE 1 — IDENTITY + AT-A-GLANCE -->
         <div class="zone">
@@ -1379,7 +1362,7 @@
     ════════════════════════════════════════════ -->
     <div class="view-row">
       <div class="view-label">Public<br>Image<br>(Community)</div>
-      <div class="header-frame view-public">
+      <div class="header-frame">
 
         <!-- ZONE 1 — IDENTITY + AT-A-GLANCE -->
         <div class="zone">
